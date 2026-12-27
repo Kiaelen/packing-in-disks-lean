@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RegularHexagons.least_radius_four",
+    "RegularHexagons.exact_capacity_four",
+    "RegularHexagons.unique_packing_four",
+    "RegularHexagons.least_radius_five",
+    "RegularHexagons.exact_capacity_five",
+    "RegularHexagons.unique_packing_five"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

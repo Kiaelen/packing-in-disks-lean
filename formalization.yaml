@@ -1,0 +1,188 @@
+version: "v0.4"
+
+project:
+  name: "Twelve freely rotated squares in a disk"
+  description: >-
+    Twelve closed unit squares in the Euclidean plane can be packed, with
+    disjoint interiors and independently chosen angles, in a disk of least
+    radius √5. Every packing at this radius is the four-by-four array with
+    its corners removed, up to a single rotation and a permutation after
+    recentering. The exact capacity of this disk is twelve. For twelve
+    possibly unequal squares in a unit disk the greatest possible minimum
+    side is 1/√5. Equality forces all twelve sides to coincide and the
+    arrangement to be the scaled array. The rigidity statements identify
+    both the closed sets and their interiors.
+  authors: ["Kiaelen"]
+  responsible_maintainers: ["Kiaelen"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C15"]
+
+sources:
+  - title: "Twelve unit squares in a disk"
+    type: "paper"
+    id: "https://github.com/Kiaelen/packing-in-disks/commit/39000e7031b4ec0f16766cced1cc7c1859e17400"
+    location: "https://github.com/Kiaelen/packing-in-disks/releases/download/twelve-squares-v1.0.0/Twelve-Squares.pdf"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Theorem 1.1 and Corollary 1.2 of the unbylined companion manuscript.
+      The preprint and the original Lean project were developed together in
+      the same research project. This standalone version adapts those public
+      proofs to Lean 4.37.1 and compares six explicit statements. The paper
+      is linked only and has no personal byline.
+  - title: "Twelve-square Lean project, version 1.0.0"
+    type: "other"
+    id: "https://github.com/Kiaelen/packing-in-disks/tree/39000e7031b4ec0f16766cced1cc7c1859e17400/twelve-squares/lean"
+    relationship: "adapts"
+    author_endorsement: "participated"
+    license: "unknown"
+    note: >-
+      Same project and responsible maintainer. The source here includes the
+      complete proof, regrouped and ported to the module system. No code
+      from the earlier project is fetched at build time. The maintainer
+      authorized the Apache-2.0 release of this standalone version.
+  - title: "Squares in Circles"
+    type: "other"
+    id: "https://erich-friedman.github.io/packing/squincir/"
+    relationship: "background"
+    contributors:
+      - name: "Erich Friedman"
+        role: "Catalogue and the twelve-square construction, dated 1997"
+    note: "Source for the arrangement and target radius. No endorsement is implied."
+  - title: "Tilted squares in a circle, P05, n = 12"
+    type: "other"
+    id: "https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n12-v2"
+    location: "https://github.com/lshhhhhhh/minmaxarena.com/blob/09bf69f50a7f0006772eb31e21dd14a5c1cda700/records/tilted-squares-in-circle.json"
+    relationship: "background"
+    note: "Motivates the unit-disk formulation with independent side lengths. The comparison uses exact real variables."
+  - title: "Strict bounds for packing 68 unit squares in a circle"
+    type: "other"
+    id: "https://github.com/chromoany/r68-square-packing/tree/1fed59015ca9c74ce8b61a34990677d008fcac74"
+    relationship: "background"
+    note: "Related use of weighted annuli and subdivision for a different number of squares."
+
+related_formalizations:
+  - id: "https://github.com/Kiaelen/packing-in-disks/tree/39000e7031b4ec0f16766cced1cc7c1859e17400/twelve-squares/lean"
+    relationship: "adapts"
+    note: "The complete 4.24.0 development underlying this port, including the variable-size equality case."
+  - id: "https://github.com/Kiaelen/packing-in-disks/blob/b0854ee87c4efc6c2549ec5e518da810c8415bcc/arena/squincir-12.lean"
+    relationship: "other"
+    note: "A parallel single-file port of the same project uses the Packing Arena isometry model for least radius. Here the statement uses Euclidean coordinates directly."
+  - id: "https://github.com/vltanh/lean4-squares-in-circles/tree/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0"
+    relationship: "independent"
+    note: "The-Anh Vu-Le, one to eight squares. Concentric arc estimates provide context. No imports from that project."
+  - id: "https://github.com/RoySadaka/nine-squares-in-a-circle/tree/3d97d2ef4e7db7b63194371c9c8bd8015a507ea3"
+    relationship: "independent"
+    note: "Roy Sadaka and Astra, nine squares. Different radius and certificate."
+
+status:
+  scope: >-
+    All six claims selected in comparator.json are proved for arbitrary
+    centers, real coordinates and real angles, with closed disk containment
+    and disjoint open interiors. The proof includes the finite certificates
+    and the continuous estimates that justify them. No assumption about a
+    numerical solver is used. The results concern sets, not unique angle
+    representatives. No other tile count at another radius, numerical API,
+    scoring program, priority or completeness of a literature search is certified.
+    The six intentional question holes in Challenge.lean are excluded from
+    the proof counts below. Solution.lean never imports Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents searched for problems and precedents, designed the
+        weighted estimates, developed the geometric arguments, generated
+        subdivision proofs with Python, wrote the Lean code and manuscript,
+        and tested and revised them. Lean tactics include ring, linarith,
+        nlinarith, field_simp and exact kernel reductions. Codex prepared the
+        module-system port and the Challenge and Solution statements.
+      prompting_notes: >-
+        The human project author requested open-problem research, prior-work
+        screening, parallel checking, Lean formalization, revision after a
+        separate audit, and submission for independent mechanical checking.
+    - method: "other"
+      models: []
+      framework: "Lean, Mathlib and Python"
+      tool_setup: >-
+        Search and independent numerical cross-checks used Python. The finite
+        trees are Lean terms. Every leaf comparison needed in this proof is
+        justified within Lean. The public project builds without running any
+        Python search or reading any external certificate.
+    - method: "agent"
+      models: []
+      framework: "Separate AI-assisted audit"
+      tool_setup: >-
+        An additional AI audit relayed by the maintainer prompted a review of
+        the weight endpoints and of the scaled uniqueness statement. Its
+        exact model identifier was not recorded here. Codex rechecked the
+        issues and supplied a direct Lean theorem for scaled uniqueness.
+  spend_usd: "not tracked"
+  notes: >-
+    Kiaelen is the human project author and accountable maintainer, using
+    a GitHub handle. Kiaelen initiated and directed the research, requested
+    checks and corrections, and chose the release, registration and licensing
+    terms. Mathematical derivation, formalization, manuscript drafting and
+    technical checking were performed by AI agents with the tools above.
+    No human mathematical derivation, independent human proof verification
+    or peer review is claimed. The manuscript has no personal byline.
+
+fidelity:
+  divergences: >-
+    No known difference in the six mathematical conclusions from Theorem 1.1
+    and Corollary 1.2. The bound s in the variable-size statement ranges over
+    positive common lower bounds for the side lengths. Capacity is restated
+    directly for an arbitrary center and arbitrary finite number of squares.
+    Intermediate estimates and discovery programs are not separate claims.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents", "Separate AI audit relayed by the maintainer"]
+  notes: >-
+    The earlier 4.24.0 project includes axiom reports and Lean kernel replay
+    logs. Separate agent checks covered geometric cases, weight enclosures
+    and verification scripts. The local 4.37.1 port compiled both modules
+    separately and printed the axiom dependencies of all six solution
+    theorems. These checks share mathematical sources and Lean tooling.
+
+alignment:
+  namespace: "DiskSquares"
+  statements:
+    - source: "Theorem 1.1, minimum radius"
+      lean: "DiskSquares.leastRadius"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.1, equality case"
+      lean: "DiskSquares.rigidity"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1.1, maximum count at the optimal radius"
+      lean: "DiskSquares.capacity"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary 1.2, optimal minimum side"
+      lean: "DiskSquares.greatestSide"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary 1.2, equality of the side lengths"
+      lean: "DiskSquares.equalSides"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary 1.2, scaled layout at equality"
+      lean: "DiskSquares.scaledRigidity"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Erich Friedman for the arrangement. The Lean and Mathlib communities for
+  the proof infrastructure. The earlier packing projects are credited above.
+

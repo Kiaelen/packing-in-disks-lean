@@ -1,0 +1,44 @@
+name: Full Palomar mechanical check
+run-name: Check ${{ inputs.project }} at ${{ github.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Which statements to compare
+        type: choice
+        required: true
+        options:
+          - squares
+          - hexagons
+
+permissions: {}
+
+jobs:
+  squares:
+    if: github.repository == 'Kiaelen/packing-in-disks-lean' && github.actor == 'Kiaelen' && github.ref == 'refs/heads/main' && inputs.project == 'squares'
+    permissions:
+      contents: read
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: squares00012
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  hexagons:
+    if: github.repository == 'Kiaelen/packing-in-disks-lean' && github.actor == 'Kiaelen' && github.ref == 'refs/heads/main' && inputs.project == 'hexagons'
+    permissions:
+      contents: read
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: hexagons0045
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"hexagons","comparator_config_path":"hexagons/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+

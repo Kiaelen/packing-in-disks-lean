@@ -1,0 +1,154 @@
+version: "v0.4"
+
+project:
+  name: "Four and five freely rotated regular hexagons in a disk"
+  description: >-
+    The least radii of closed Euclidean disks containing four and five regular
+    hexagons of side one are (21 − √145)/4 and √(7/2 + √5/10 + √(3 + 6/√5)),
+    respectively. Tiles have independent centers and angles and pairwise
+    disjoint interiors. At each radius the indicated count is the exact
+    capacity. Every extremal layout is unique as a family of closed sets up
+    to a common rotation and relabelling after recentering. Four centers
+    alternate between two distances on perpendicular diameters. Five centers
+    form a regular pentagon.
+  authors: ["Kiaelen"]
+  responsible_maintainers: ["Kiaelen"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C15"]
+
+sources:
+  - title: "Four regular hexagons in a disk"
+    type: "paper"
+    id: "https://github.com/Kiaelen/packing-in-disks/blob/39000e7031b4ec0f16766cced1cc7c1859e17400/four-hexagons/paper/main.pdf"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Main theorem in Section 1. The unbylined paper and original Lean proof were developed together."
+  - title: "Lean 4.24.0 formalization for four regular hexagons"
+    type: "other"
+    id: "https://github.com/Kiaelen/packing-in-disks/tree/39000e7031b4ec0f16766cced1cc7c1859e17400/four-hexagons/lean"
+    relationship: "adapts"
+    note: "Full internal proof ported to the module system, with an explicit public coordinate interface. Same project and maintainer."
+  - title: "Five regular hexagons in a disk"
+    type: "paper"
+    id: "https://github.com/Kiaelen/packing-in-disks/blob/39000e7031b4ec0f16766cced1cc7c1859e17400/five-hexagons/paper/main.pdf"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Main theorem in Section 1. The unbylined paper and original Lean proof were developed together."
+  - title: "Lean 4.24.0 formalization for five regular hexagons"
+    type: "other"
+    id: "https://github.com/Kiaelen/packing-in-disks/tree/39000e7031b4ec0f16766cced1cc7c1859e17400/five-hexagons/lean"
+    relationship: "adapts"
+    note: "Full internal proof ported to the module system, with an explicit public coordinate interface. Same project and maintainer."
+  - title: "Hexagons in circles"
+    type: "other"
+    id: "https://erich-friedman.github.io/packing/hexincir/"
+    contributors:
+      - name: "Maurizio Morandi"
+        role: "The four- and five-hexagon arrangements, March 2026"
+      - name: "Erich Friedman"
+        role: "Catalogue"
+    relationship: "background"
+    note: "Source for the two target arrangements. The present project proves the matching lower bounds and equality cases."
+  - title: "Optimal packings of one to eight unit squares in a disk"
+    id: "https://github.com/vltanh/lean4-squares-in-circles/tree/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0"
+    authors: ["The-Anh Vu-Le"]
+    type: "other"
+    relationship: "background"
+    note: "Related angular marker method for seven squares. The hexagon proofs use support projections."
+
+related_formalizations:
+  - id: "https://github.com/Kiaelen/packing-in-disks/tree/39000e7031b4ec0f16766cced1cc7c1859e17400"
+    relationship: "adapts"
+    note: "Complete proofs from this project's earlier Lean 4.24.0 developments in the four-hexagons and five-hexagons directories."
+  - id: "https://github.com/Kiaelen/packing-in-disks/tree/bbd37ade16760e1976b0ef8d8b8a19c9ed1224d5/arena"
+    relationship: "other"
+    note: "Parallel single-file ports for Packing Arena, with signed checks for the least radii only. The statements here also cover rigidity and capacity."
+
+status:
+  scope: >-
+    All six selected claims are proved, with arbitrary disk center and nonnegative
+    radius. Actual closed tiles are compared, leaving the redundant choice of
+    angle parameters unrestricted. The six intentional holes in Challenge.lean
+    are excluded from the solution counts. No external certificate, optimality
+    claim for another radius, generalization in n or priority claim is assumed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents searched prior work, derived the projection and separation
+        arguments, produced and checked the finite polynomial inequalities with
+        Lean and Python, wrote the manuscripts and Lean proofs, ported the
+        proofs and built the statement interfaces.
+      prompting_notes: >-
+        The human project author requested research, comparison with prior
+        art, rigorous formal checking, a reproducible public release and
+        independent mechanical verification.
+    - method: "other"
+      models: []
+      framework: "Lean and Mathlib"
+      tool_setup: "Exact arithmetic, real analysis, convex separation, trigonometric estimates and finite polynomial identities in Lean."
+  spend_usd: "not tracked"
+  notes: >-
+    Kiaelen is the human project author and responsible maintainer, using
+    a GitHub handle. Kiaelen initiated the project, directed the checks
+    and decided the release and licence. The mathematical and formal work
+    and technical checks were performed by AI agents. No human derivation,
+    human mathematical verification or peer review is claimed.
+
+fidelity:
+  divergences: >-
+    No known discrepancy for the six selected conclusions. A least radius
+    states existence and minimality. The four-tile paper also spells out
+    the immediate extension to all larger radii. The five-tile paper puts
+    the disk center at the origin, while this statement allows any center.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    The project includes earlier kernel replays and two separate least-radius
+    checks via Packing Arena. The local 4.37.1 comparisons of elaborated
+    statements and definitions used separate Lean processes with a shared
+    toolchain. All six solution declarations have the stated axiom set.
+
+alignment:
+  namespace: "RegularHexagons"
+  statements:
+    - source: "Four regular hexagons in a disk, main theorem in Section 1"
+      lean: "RegularHexagons.least_radius_four"
+      module: "Solution"
+      status: "proved"
+    - source: "Four regular hexagons in a disk, main theorem in Section 1"
+      lean: "RegularHexagons.exact_capacity_four"
+      module: "Solution"
+      status: "proved"
+    - source: "Four regular hexagons in a disk, main theorem in Section 1"
+      lean: "RegularHexagons.unique_packing_four"
+      module: "Solution"
+      status: "proved"
+    - source: "Five regular hexagons in a disk, main theorem in Section 1"
+      lean: "RegularHexagons.least_radius_five"
+      module: "Solution"
+      status: "proved"
+    - source: "Five regular hexagons in a disk, main theorem in Section 1"
+      lean: "RegularHexagons.exact_capacity_five"
+      module: "Solution"
+      status: "proved"
+    - source: "Five regular hexagons in a disk, main theorem in Section 1"
+      lean: "RegularHexagons.unique_packing_five"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "Maurizio Morandi for the constructions, Erich Friedman for the catalogue, the Lean and Mathlib communities for the proof infrastructure."
+
