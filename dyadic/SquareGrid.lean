@@ -55,6 +55,9 @@ def UnitFeasible (n : ℕ) (r : ℝ) : Prop := ∃ f : Fin n → Pose, Packing f
 /-- The infimum is taken over all poses, without a grid restriction. -/
 def radius (n : ℕ) : ℝ := sInf {r | UnitFeasible n r}
 
+/-- The number of mesh intervals in a unit length. -/
+def denom (m : ℕ) : ℝ := 2 * (m:ℝ)
+
 lemma norm_frame {p : Pose} (hp : valid p) (z : Point) :
     X p z ^ 2 + Y p z ^ 2 = z.1^2 + z.2^2 := by
   calc

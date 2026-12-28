@@ -61,6 +61,9 @@ def UnitFeasible (n : ℕ) (r : ℝ) : Prop := ∃ f : Fin n → Pose, Packing f
 /-- The infimum is taken over all poses, without a grid restriction. -/
 def radius (n : ℕ) : ℝ := sInf {r | UnitFeasible n r}
 
+/-- The number of mesh intervals in a unit length. -/
+def denom (m : ℕ) : ℝ := 2 * (m:ℝ)
+
 /-- An oriented grid cell, with labels x and y and a real direction. -/
 structure Cell where
   u : ℝ
@@ -78,7 +81,6 @@ def GridFeasible (n : ℕ) (h r : ℝ) : Prop :=
 
 def lower (n : ℕ) (h : ℝ) : ℝ := sInf {r | GridFeasible n h r}
 
-def denom (m : ℕ) : ℝ := 2 * (m:ℝ)
 def mesh (m : ℕ) : ℝ := 1 / denom m
 def cost (m : ℕ) (g : Cell) : ℕ := (g.x+m)^2 + (g.y+m)^2
 
@@ -93,26 +95,6 @@ def Admits (n m w : ℕ) : Prop :=
 end
 end SquareGrid
 
-namespace Ten
-noncomputable section
-abbrev P := ℝ × ℝ
-
-def centers (a b t u v w : ℝ) (i : Fin 10) : P :=
-  match i.val with
-  | 0 => (-1, 1)
-  | 1 => (0, a)
-  | 2 => (1, 1)
-  | 3 => (t, 0)
-  | 4 => (u, 0)
-  | 5 => (v, 0)
-  | 6 => (w, 0)
-  | 7 => (-1, -1)
-  | 8 => (0, -b)
-  | _ => (1, -1)
-
-end
-end Ten
-
 namespace DiskSquares
 noncomputable section
 open SquareGrid Real
@@ -121,9 +103,17 @@ open SquareGrid Real
 def Minimum (n m w : ℕ) : Prop :=
   Admits n m w ∧ ∀ v, Admits n m v → w ≤ v
 
+/-- Centers on three horizontal lines, in the order used for the witness. -/
+def positions (a b t u v w : ℝ) (i : Fin 10) : Point :=
+  if i.val = 0 then (-1, 1) else if i.val = 1 then (0, a) else
+  if i.val = 2 then (1, 1) else if i.val = 3 then (t, 0) else
+  if i.val = 4 then (u, 0) else if i.val = 5 then (v, 0) else
+  if i.val = 6 then (w, 0) else if i.val = 7 then (-1, -1) else
+  if i.val = 8 then (0, -b) else (1, -1)
+
 /-- Place ten axis-parallel unit squares on three lines. -/
 def tenLayout (a b t u v w : ℝ) (i : Fin 10) : Pose :=
-  let c := Ten.centers a b t u v w i
+  let c := positions a b t u v w i
   ⟨1, 0, c.1, c.2⟩
 
 /-- Every dyadic level sandwiches the infimum and supplies an upper witness. -/

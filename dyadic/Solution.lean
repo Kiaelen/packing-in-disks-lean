@@ -33,9 +33,17 @@ open SquareGrid Real
 def Minimum (n m w : ℕ) : Prop :=
   Admits n m w ∧ ∀ v, Admits n m v → w ≤ v
 
+/-- Centers on three horizontal lines, in the order used for the witness. -/
+def positions (a b t u v w : ℝ) (i : Fin 10) : Point :=
+  if i.val = 0 then (-1, 1) else if i.val = 1 then (0, a) else
+  if i.val = 2 then (1, 1) else if i.val = 3 then (t, 0) else
+  if i.val = 4 then (u, 0) else if i.val = 5 then (v, 0) else
+  if i.val = 6 then (w, 0) else if i.val = 7 then (-1, -1) else
+  if i.val = 8 then (0, -b) else (1, -1)
+
 /-- Place ten axis-parallel unit squares on three lines. -/
 def tenLayout (a b t u v w : ℝ) (i : Fin 10) : Pose :=
-  let c := Ten.centers a b t u v w i
+  let c := positions a b t u v w i
   ⟨1, 0, c.1, c.2⟩
 
 private theorem min_eq {n m w : ℕ} (hm : 0 < m) (hw : Minimum n m w) :
@@ -78,6 +86,10 @@ theorem ten_family (a b t u v w : ℝ)
     (hvw : v+1 ≤ w) (hw : w ≤ (√17 - 1)/2) :
     Packing (tenLayout a b t u v w) 1 (3/√2) := by
   have h := Ten.family a b t u v w ha ha' hb hb' ht htu huv hvw hw
+  have he : Ten.centers a b t u v w = positions a b t u v w := by
+    funext i
+    fin_cases i <;> rfl
+  rw [he] at h
   refine ⟨h.1, fun _ => by simp [valid, tenLayout], ?_, ?_⟩
   · intro i z hz
     apply h.2.1 i z

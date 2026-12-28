@@ -13,7 +13,6 @@ namespace SquareGrid
 noncomputable section
 open Real
 
-def denom (m : ℕ) : ℝ := 2 * (m:ℝ)
 def mesh (m : ℕ) : ℝ := 1 / denom m
 def cost (m : ℕ) (g : Cell) : ℕ := (g.x+m)^2 + (g.y+m)^2
 
