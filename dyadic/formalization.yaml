@@ -1,0 +1,138 @@
+version: "v0.4"
+
+project:
+  name: "Integer bounds and upper witnesses for square packings in a disk"
+  description: >-
+    We bound the infimum radius for n freely rotated unit squares by the
+    least integer cost of an oriented grid packing. At denominator M = 2^(k+1)
+    the endpoints are sqrt(w)/M and sqrt(w)/(M-1). The upper endpoint is
+    feasible, the lower endpoints increase weakly and a rectangular comparison
+    bounds the cell labels. Two applications of the same packing definitions
+    give a family at radius 3/sqrt(2) for ten tiles and a strictly separated
+    packing at radius 2.213866846133286448840043 for eleven.
+  authors: ["Kiaelen"]
+  responsible_maintainers: ["Kiaelen"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C15"]
+
+sources:
+  - title: "Algebraic bounds for square packings in a disk with continuous rotations"
+    type: "paper"
+    id: "https://github.com/Kiaelen/packing-in-disks/blob/23125f60cd0a4ad2f343267a744057cc35eccd2d/eleven-squares/papers/grid/main.pdf"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Section 1 bounds. Section 5 describes the formalized subset."
+  - title: "Ten unit squares in a disk"
+    type: "paper"
+    id: "https://github.com/Kiaelen/packing-in-disks/blob/23125f60cd0a4ad2f343267a744057cc35eccd2d/ten-squares/paper/main.pdf"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "The construction direction of Theorem 1.1 only. The classical arrangement is due to Erich Friedman."
+  - title: "Eleven unit squares in a disk"
+    type: "paper"
+    id: "https://github.com/Kiaelen/packing-in-disks/blob/23125f60cd0a4ad2f343267a744057cc35eccd2d/eleven-squares/papers/eleven/main.pdf"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "The strictly feasible rational witness and upper bound only. The underlying arrangement is due to Milan Kovacic."
+  - title: "Packing Arena source coordinates for eleven squares"
+    type: "other"
+    id: "https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/squincir/11.json"
+    authors: ["Yanis Gomes"]
+    relationship: "background"
+    license: "CC-BY-4.0"
+    note: "Geometric starting point. ElevenData contains new rational coordinates reconstructed from contact equations and checked internally. See README for changes and credit."
+
+related_formalizations:
+  - id: "https://github.com/Kiaelen/packing-in-disks/tree/23125f60cd0a4ad2f343267a744057cc35eccd2d/eleven-squares/lean"
+    relationship: "adapts"
+    note: "Same project, Lean 4.24.0 grid theory and eleven-square construction. Ported to 4.37.1 with a new statement interface."
+  - id: "https://github.com/Kiaelen/packing-in-disks/tree/23125f60cd0a4ad2f343267a744057cc35eccd2d/ten-squares/lean"
+    relationship: "adapts"
+    note: "Same project, Lean 4.24.0 family. Converted the zero-angle family to the common real-frame definition."
+
+status:
+  scope: >-
+    All eight named conclusions are proved. Directions remain real. No finite
+    direction algorithm, global optimality for ten or eleven, classification
+    or rigidity is claimed here. The eight challenge placeholders are omitted
+    from the solution count. The solution reads no external certificates.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents derived the bounds, developed Lean proofs, generated
+        rational witness data, wrote the papers and ported and checked the
+        Lean projects. Gemini agents contributed exploratory mathematics
+        and reviews of the original project.
+      prompting_notes: "The human project author directed the research, audit, publication and independent verification."
+    - method: "other"
+      models: []
+      framework: "Lean and Mathlib"
+      tool_setup: "Real inequalities, least integer arguments and kernel reduction of finite rational certificates."
+  spend_usd: "not tracked"
+  notes: >-
+    Kiaelen is the human project author and responsible maintainer under a
+    GitHub handle. Mathematical derivations, formalization and technical
+    checks were performed by AI agents. No human proof check is claimed.
+
+fidelity:
+  divergences: >-
+    The grid statements use minimum predicates in place of a least-number
+    operator. The two small cases cover upper witnesses only. The broader
+    computer-assisted optimality arguments in the papers are outside scope.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents", "Gemini agents"]
+  notes: >-
+    The original modules had separate Lean 4.24.0 builds and kernel replays.
+    Codex compiled the new interface with Lean 4.37.1 and audited all eight
+    axiom reports. No independent human peer review is claimed.
+
+alignment:
+  namespace: "DiskSquares"
+  statements:
+    - source: "Algebraic bounds for square packings in a disk with continuous rotations, dyadic bounds and upper packing"
+      lean: "DiskSquares.dyadic"
+      module: "Solution"
+      status: "proved"
+    - source: "Algebraic bounds for square packings in a disk with continuous rotations, nested grid lower endpoints"
+      lean: "DiskSquares.monotone"
+      module: "Solution"
+      status: "proved"
+    - source: "Algebraic bounds for square packings in a disk with continuous rotations, rectangular cutoff and label bounds"
+      lean: "DiskSquares.cutoff"
+      module: "Solution"
+      status: "proved"
+    - source: "Algebraic bounds for square packings in a disk with continuous rotations, uniform absolute error"
+      lean: "DiskSquares.error_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Ten unit squares in a disk, construction in Theorem 1.1"
+      lean: "DiskSquares.ten_family"
+      module: "Solution"
+      status: "proved"
+    - source: "Ten unit squares in a disk, feasible member of the family"
+      lean: "DiskSquares.ten_upper"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, closed disjoint witness"
+      lean: "DiskSquares.eleven_witness"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, strict upper bound"
+      lean: "DiskSquares.eleven_upper"
+      module: "Solution"
+      status: "proved"

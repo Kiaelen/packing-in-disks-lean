@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DiskSquares.dyadic",
+    "DiskSquares.monotone",
+    "DiskSquares.cutoff",
+    "DiskSquares.error_bound",
+    "DiskSquares.ten_family",
+    "DiskSquares.ten_upper",
+    "DiskSquares.eleven_witness",
+    "DiskSquares.eleven_upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

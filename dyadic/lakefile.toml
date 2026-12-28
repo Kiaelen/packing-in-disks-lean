@@ -1,0 +1,38 @@
+name = "dyadic_squares"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "SquareGrid"
+
+[[lean_lib]]
+name = "GridBounds"
+
+[[lean_lib]]
+name = "IntegerGrid"
+
+[[lean_lib]]
+name = "GridCutoff"
+
+[[lean_lib]]
+name = "ElevenData"
+
+[[lean_lib]]
+name = "Eleven"
+
+[[lean_lib]]
+name = "Construction"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

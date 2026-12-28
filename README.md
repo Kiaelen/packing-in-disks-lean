@@ -1,6 +1,6 @@
 # Packing in disks
 
-The project at the repository root covers twelve squares. A [separate Lean project](hexagons/) covers four and five regular hexagons. Each has its own statement, solution, comparison configuration and provenance.
+The root project covers twelve squares. A [second project](hexagons/) covers four and five regular hexagons. A [third project](dyadic/) proves grid bounds for arbitrary numbers of squares and upper bounds for ten and eleven squares. Each has its own statement, solution, comparison configuration and provenance.
 
 ## Twelve freely rotated squares in a disk
 
