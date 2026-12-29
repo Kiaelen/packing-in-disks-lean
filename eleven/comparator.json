@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ElevenDisk.isolated",
+    "ElevenDisk.minimum",
+    "ElevenDisk.exact_radius",
+    "ElevenDisk.classification",
+    "ElevenDisk.slider",
+    "ElevenDisk.distinct",
+    "ElevenDisk.stability",
+    "ElevenDisk.capacity",
+    "ElevenDisk.largest_minimum",
+    "ElevenDisk.equality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

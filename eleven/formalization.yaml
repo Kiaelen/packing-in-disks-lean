@@ -1,0 +1,139 @@
+version: "v0.4"
+
+project:
+  name: "Eleven freely rotated squares in a disk"
+  description: >-
+    Eleven unit squares with disjoint interiors have an attained minimum
+    disk radius of 2.21386684613328644884004288687450535... . An isolated
+    polynomial solution gives the exact value. Optimal packings modulo
+    orthogonal maps and permutation are parametrized without repetition by
+    one nondegenerate interval. Further results give uniform quantitative
+    stability, the complete capacity interval and equality for variable sides.
+  authors: ["Kiaelen"]
+  responsible_maintainers: ["Kiaelen"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C15", "65G30"]
+
+sources:
+  - title: "Eleven unit squares in a disk. Local rigidity, stability, and global optimality"
+    type: "paper"
+    id: "https://github.com/Kiaelen/packing-in-disks/blob/23125f60cd0a4ad2f343267a744057cc35eccd2d/eleven-squares/papers/eleven/main.pdf"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "The algebraic construction and the theorem on global optimality and stability. Milan Kovacic found the arrangement in 2006."
+  - title: "Packing Arena record of an eleven-square layout"
+    type: "other"
+    id: "https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/squincir/11.json"
+    relationship: "background"
+    license: "CC-BY-4.0"
+    note: "Packing Arena attributes the starting coordinates to Yanis Gomes. Coordinates were reoriented and refined using the contact equations. See README.md."
+
+related_formalizations:
+  - id: "https://github.com/Kiaelen/packing-in-disks-lean/tree/023ff11e537d44df9e47e0c500cb7f7f792ffcdf/dyadic"
+    relationship: "adapts"
+    note: "Uses the definitions of poses and packing. The earlier rational witness proves only a strict upper bound for eleven squares."
+  - id: "https://github.com/Kiaelen/packing-in-disks-lean/tree/023ff11e537d44df9e47e0c500cb7f7f792ffcdf/TwelvePort"
+    relationship: "adapts"
+    note: "Includes geometry of freely rotated unit squares, angular measures, and the twelve-square lower bound for the capacity statement."
+  - id: "https://github.com/Kiaelen/packing-in-disks-lean/tree/023ff11e537d44df9e47e0c500cb7f7f792ffcdf/ten"
+    relationship: "adapts"
+    note: "Related angular and separation arguments. The ten-square optimum is not assumed."
+
+status:
+  scope: >-
+    The ten comparison theorems are fully proved. The proof includes the
+    finite reductions and geometric links. There is no hypothesis about
+    candidate contacts, symmetry, grid membership or external software.
+    The ten proof holes in the standalone challenge are outside the solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents derived and formalized the arguments. Agents searched
+        for integer certificates, implemented the Lean checkers and
+        integrated the global theorems and dependency audits.
+      prompting_notes: "The human project author directed the research and requested publication and independent verification."
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Antigravity"
+      tool_setup: "Gemini agents contributed to exploration, independent review, checks and automated certification of weighted radial measures."
+    - method: "other"
+      models: []
+      framework: "Lean and Mathlib"
+      tool_setup: "Real analysis, finite inequalities, linear combinations, kernel reduction and contraction on a closed box."
+  spend_usd: "not tracked"
+  notes: >-
+    Kiaelen is the human project author and responsible maintainer. AI
+    agents carried out mathematical derivations and proof checking.
+    No human mathematical proof check is claimed.
+
+fidelity:
+  divergences: >-
+    The paper gives a computer-assisted proof and a Lean upper bound.
+    The new global formalization replaces its external exclusion and
+    31-window computation with checked path and interval arguments.
+    The constants 201 and 402 improve the paper's bounds 384 and 960.
+    Noncongruence of different heights, the capacity equivalence and
+    the results for independent side lengths are additional conclusions.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents", "Gemini agents"]
+  notes: >-
+    Agents examined the geometric reductions and certificate data.
+    Codex checked the integrated formal statements and transitive axiom
+    reports. This is separate from the earlier paper's computational record.
+
+alignment:
+  namespace: "ElevenDisk"
+  statements:
+    - source: "Eleven unit squares in a disk, Algebraic construction, isolated contact solution"
+      lean: "ElevenDisk.isolated"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, Global optimality and stability, attainment and strict enclosure"
+      lean: "ElevenDisk.minimum"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, Algebraic construction and global optimality, exact minimum"
+      lean: "ElevenDisk.exact_radius"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, Global optimality and stability, both implications of the equality characterization"
+      lean: "ElevenDisk.classification"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, Local model and global optimality, nondegenerate interval with exact endpoints"
+      lean: "ElevenDisk.slider"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, Additional consequence, distinct slider values have distinct orbits"
+      lean: "ElevenDisk.distinct"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, Global optimality and stability, strengthened estimates over the same radius interval"
+      lean: "ElevenDisk.stability"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, Additional consequence, full capacity interval using the twelve-square threshold"
+      lean: "ElevenDisk.capacity"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, Additional consequence, maximum possible shortest side in a unit disk"
+      lean: "ElevenDisk.largest_minimum"
+      module: "Solution"
+      status: "proved"
+    - source: "Eleven unit squares in a disk, Additional consequence, equality for independently varying sides"
+      lean: "ElevenDisk.equality"
+      module: "Solution"
+      status: "proved"

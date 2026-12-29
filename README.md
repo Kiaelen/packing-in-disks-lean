@@ -1,6 +1,6 @@
 # Packing in disks
 
-The root project covers twelve squares. A [second project](hexagons/) covers four and five regular hexagons. A [third project](dyadic/) proves grid bounds for arbitrary numbers of squares and upper bounds for ten and eleven squares. The [ten-square project](ten/) proves optimality and the full six-parameter equality family, exact capacity, and rigidity for variable side lengths. Each has its own statement, solution, comparison configuration and provenance.
+The root project covers twelve squares. A [second project](hexagons/) covers four and five regular hexagons. A [third project](dyadic/) proves grid bounds for arbitrary numbers of squares and upper bounds for ten and eleven squares. The [ten-square project](ten/) proves optimality and the full six-parameter equality family, exact capacity, and rigidity for variable side lengths. The [eleven-square project](eleven/) gives the exact minimum, an interval of inequivalent optimal packings, uniform stability, the capacity range and equality for variable sides. Each has its own statement, solution, comparison configuration and provenance.
 
 ## Twelve freely rotated squares in a disk
 
