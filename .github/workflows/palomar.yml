@@ -12,10 +12,24 @@ on:
           - squares
           - hexagons
           - dyadic
+          - ten
 
 permissions: {}
 
 jobs:
+  ten:
+    if: github.repository == 'Kiaelen/packing-in-disks-lean' && github.actor == 'Kiaelen' && github.ref == 'refs/heads/main' && inputs.project == 'ten'
+    permissions:
+      contents: read
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: tenfull00010
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"ten","comparator_config_path":"ten/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
   dyadic:
     if: github.repository == 'Kiaelen/packing-in-disks-lean' && github.actor == 'Kiaelen' && github.ref == 'refs/heads/main' && inputs.project == 'dyadic'
     permissions:
@@ -55,4 +69,3 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"hexagons","comparator_config_path":"hexagons/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
-

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TenDisk.minimum",
+    "TenDisk.capacity",
+    "TenDisk.classification",
+    "TenDisk.largest_minimum",
+    "TenDisk.equality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

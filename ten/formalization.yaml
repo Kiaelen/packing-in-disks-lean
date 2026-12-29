@@ -1,0 +1,112 @@
+version: "v0.4"
+
+project:
+  name: "Ten freely rotated squares in a disk"
+  description: >-
+    Ten unit squares with disjoint interiors fit in a disk of radius 3/sqrt(2).
+    No smaller radius is possible. Equality is characterized by a continuous
+    six-parameter family up to rotation and relabelling. Ten squares exhaust
+    the capacity at this radius. In the variable-side problem the greatest
+    shortest side in the unit disk is sqrt(2)/3 and all sides must agree at equality.
+  authors: ["Kiaelen"]
+  responsible_maintainers: ["Kiaelen"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C15"]
+
+sources:
+  - title: "Ten unit squares in a disk"
+    type: "paper"
+    id: "https://github.com/Kiaelen/packing-in-disks/blob/23125f60cd0a4ad2f343267a744057cc35eccd2d/ten-squares/paper/main.pdf"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Theorem 1.1 and Corollary 1.2. Erich Friedman recorded the construction in 1997."
+  - title: "Earlier ten-square reductions and classification with prescribed corners"
+    type: "other"
+    id: "https://github.com/vltanh/lean4-squares-in-circles/pull/12"
+    relationship: "background"
+    license: "unknown"
+    note: "T.-A. Vu-Le's research notes on the ten-square problem."
+
+related_formalizations:
+  - id: "https://github.com/Kiaelen/packing-in-disks-lean/tree/52d09d9669dc025be0ce46a1e4851918979e8879/dyadic"
+    relationship: "adapts"
+    note: "The same project's earlier upper witness. The five theorems here cover optimality, classification, capacity and variable side lengths."
+  - id: "https://github.com/Kiaelen/packing-in-disks-lean/tree/52d09d9669dc025be0ce46a1e4851918979e8879/TwelvePort"
+    relationship: "adapts"
+    note: "Selected elementary geometry and angular measure lemmas, with the original local frame convention."
+
+status:
+  scope: >-
+    All five named statements are proved without external certificates.
+    The solution does not import the five placeholders in Challenge.
+    The feasible configurations are continuous. No arithmetic grid restriction
+    or contact assumption is imposed on a packing.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents derived the proof, developed the Lean geometry,
+        searched for witnesses, integrated the certificate checkers,
+        and checked the resulting formalization.
+      prompting_notes: "The human project author directed research, publication and submission for independent checking."
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Antigravity"
+      tool_setup: "Gemini agents contributed research, review and a Lean certificate compiler and checker for weighted radial measures."
+    - method: "other"
+      models: []
+      framework: "Lean and Mathlib"
+      tool_setup: "Real inequalities, combinatorial bounds, and kernel reduction of finite integer inequalities."
+  spend_usd: "not tracked"
+  notes: >-
+    Kiaelen is the human project author and responsible maintainer.
+    Mathematical derivations and proof checks were performed by AI agents.
+    No human proof check is claimed.
+
+fidelity:
+  divergences: >-
+    The narrow-square contribution in the weighted count is weakened from
+    155200 to 154900. A common angular marker partition replaces the paper's
+    chain enumeration. These changes preserve the stated main results.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents", "Gemini agents"]
+  notes: >-
+    Separate agents developed and checked the proof branches. Codex reviewed
+    the integrated theorem statements against the paper and the axiom reports.
+    The paper's external computation and this Lean proof are separate checks.
+
+alignment:
+  namespace: "TenDisk"
+  statements:
+    - source: "Ten unit squares in a disk, Theorem 1.1, minimum radius and attainment"
+      lean: "TenDisk.minimum"
+      module: "Solution"
+      status: "proved"
+    - source: "Ten unit squares in a disk, Corollary 1.2, exact capacity"
+      lean: "TenDisk.capacity"
+      module: "Solution"
+      status: "proved"
+    - source: "Ten unit squares in a disk, Theorem 1.1, both directions of the equality characterization"
+      lean: "TenDisk.classification"
+      module: "Solution"
+      status: "proved"
+    - source: "Ten unit squares in a disk, Corollary 1.2, largest attainable minimum side length"
+      lean: "TenDisk.largest_minimum"
+      module: "Solution"
+      status: "proved"
+    - source: "Ten unit squares in a disk, Corollary 1.2, equality for possibly unequal squares"
+      lean: "TenDisk.equality"
+      module: "Solution"
+      status: "proved"

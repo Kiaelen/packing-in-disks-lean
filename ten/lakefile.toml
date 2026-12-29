@@ -1,0 +1,251 @@
+name = "ten_disks"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "TenDefinition"
+
+[[lean_lib]]
+name = "DiskGeometry"
+
+[[lean_lib]]
+name = "Construction"
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "TenTurn"
+
+[[lean_lib]]
+name = "HitBridge"
+
+[[lean_lib]]
+name = "AutoCert"
+
+[[lean_lib]]
+name = "NarrowS0"
+
+[[lean_lib]]
+name = "NarrowS1"
+
+[[lean_lib]]
+name = "NarrowS2"
+
+[[lean_lib]]
+name = "NarrowS3"
+
+[[lean_lib]]
+name = "NarrowS4"
+
+[[lean_lib]]
+name = "NarrowS5"
+
+[[lean_lib]]
+name = "NarrowS6"
+
+[[lean_lib]]
+name = "NarrowS7"
+
+[[lean_lib]]
+name = "NarrowS8"
+
+[[lean_lib]]
+name = "NarrowS9"
+
+[[lean_lib]]
+name = "NarrowS10"
+
+[[lean_lib]]
+name = "NarrowS11"
+
+[[lean_lib]]
+name = "NarrowS12"
+
+[[lean_lib]]
+name = "NarrowS13"
+
+[[lean_lib]]
+name = "NarrowS14"
+
+[[lean_lib]]
+name = "NarrowS15"
+
+[[lean_lib]]
+name = "NarrowS16"
+
+[[lean_lib]]
+name = "InnerTree"
+
+[[lean_lib]]
+name = "AnyTree"
+
+[[lean_lib]]
+name = "MeasureComplete"
+
+[[lean_lib]]
+name = "TenMeasure"
+
+[[lean_lib]]
+name = "Corners"
+
+[[lean_lib]]
+name = "Tilt"
+
+[[lean_lib]]
+name = "Arms"
+
+[[lean_lib]]
+name = "TenArcTrig"
+
+[[lean_lib]]
+name = "TenArcCompare"
+
+[[lean_lib]]
+name = "TenArcSector"
+
+[[lean_lib]]
+name = "TenArc"
+
+[[lean_lib]]
+name = "TenNode"
+
+[[lean_lib]]
+name = "TenSpacing"
+
+[[lean_lib]]
+name = "TenAlternate"
+
+[[lean_lib]]
+name = "TenArcStrict"
+
+[[lean_lib]]
+name = "TenEight"
+
+[[lean_lib]]
+name = "TenCapacity"
+
+[[lean_lib]]
+name = "Row"
+
+[[lean_lib]]
+name = "TenReduction"
+
+[[lean_lib]]
+name = "TenFamily"
+
+[[lean_lib]]
+name = "TenScale"
+
+[[lean_lib]]
+name = "TenMixed"
+
+[[lean_lib]]
+name = "TenBridge"
+
+[[lean_lib]]
+name = "ThreeTrigData"
+
+[[lean_lib]]
+name = "DiskTrig"
+
+[[lean_lib]]
+name = "ThreeTrig"
+
+[[lean_lib]]
+name = "ThreeRange"
+
+[[lean_lib]]
+name = "ThreeSat"
+
+[[lean_lib]]
+name = "ThreeBoxes"
+
+[[lean_lib]]
+name = "TenMarker"
+
+[[lean_lib]]
+name = "TenSupport"
+
+[[lean_lib]]
+name = "ThreeWall"
+
+[[lean_lib]]
+name = "ThreeHeight"
+
+[[lean_lib]]
+name = "ThreeBound"
+
+[[lean_lib]]
+name = "ThreeWedge"
+
+[[lean_lib]]
+name = "ThreeNormal"
+
+[[lean_lib]]
+name = "ThreePair"
+
+[[lean_lib]]
+name = "ThreeAtlas"
+
+[[lean_lib]]
+name = "ThreePivot"
+
+[[lean_lib]]
+name = "ThreeCount"
+
+[[lean_lib]]
+name = "ThreeWindow"
+
+[[lean_lib]]
+name = "ThreeTables"
+
+[[lean_lib]]
+name = "ThreeNormalize"
+
+[[lean_lib]]
+name = "ThreeTriad"
+
+[[lean_lib]]
+name = "ThreePhase"
+
+[[lean_lib]]
+name = "ThreeCyclic"
+
+[[lean_lib]]
+name = "ThreeScene"
+
+[[lean_lib]]
+name = "ThreeBlock"
+
+[[lean_lib]]
+name = "ThreeEdges"
+
+[[lean_lib]]
+name = "ThreeCutBlock"
+
+[[lean_lib]]
+name = "ThreeCuts"
+
+[[lean_lib]]
+name = "ThreeLeaf"
+
+[[lean_lib]]
+name = "ThreeTree"
+
+[[lean_lib]]
+name = "ThreeSearch"
+
+[[lean_lib]]
+name = "ThreeFinal"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

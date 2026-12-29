@@ -1,6 +1,6 @@
 # Packing in disks
 
-The root project covers twelve squares. A [second project](hexagons/) covers four and five regular hexagons. A [third project](dyadic/) proves grid bounds for arbitrary numbers of squares and upper bounds for ten and eleven squares. Each has its own statement, solution, comparison configuration and provenance.
+The root project covers twelve squares. A [second project](hexagons/) covers four and five regular hexagons. A [third project](dyadic/) proves grid bounds for arbitrary numbers of squares and upper bounds for ten and eleven squares. The [ten-square project](ten/) proves optimality and the full six-parameter equality family, exact capacity, and rigidity for variable side lengths. Each has its own statement, solution, comparison configuration and provenance.
 
 ## Twelve freely rotated squares in a disk
 
@@ -61,4 +61,3 @@ The [comparison configuration](comparator.json) selects exactly the six declarat
 [Kiaelen](https://github.com/Kiaelen) is the human project author and responsible maintainer. Kiaelen initiated and directed the work, requested independent checks and revisions, and made the publication and licensing decisions. OpenAI Codex agents developed the mathematical arguments, generated the Lean proofs, performed automated checks and prepared the paper and this port. A separate AI-assisted audit prompted revisions to the numerical exposition and the variable-size theorem. No human derivation, independent human proof check or peer review is claimed. The linked manuscript has no personal byline.
 
 The files in this standalone repository are released under [Apache-2.0](LICENSE). The linked papers, earlier repository and external dependencies retain their existing terms.
-
