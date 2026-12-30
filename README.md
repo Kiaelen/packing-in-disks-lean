@@ -1,12 +1,14 @@
 # Packing in disks · Lean proofs
 
-[**Papers and figures**](https://github.com/Kiaelen/packing-in-disks#optimal-packings) · [**Certificates and records**](https://github.com/Kiaelen/packing-in-disks/blob/main/VERIFICATION.md#certificates-and-records) · [**Build a proof**](#build-a-proof) · [**Licence**](LICENSE)
+[**English guide**](https://github.com/Kiaelen/packing-in-disks/blob/main/guide/README.md) · [**中文导读**](https://github.com/Kiaelen/packing-in-disks/blob/main/guide/zh.md) · [**Papers and figures**](https://github.com/Kiaelen/packing-in-disks#optimal-packings) · [**Certificates and records**](https://github.com/Kiaelen/packing-in-disks/blob/main/VERIFICATION.md#certificates-and-records) · [**Build a proof**](#build-a-proof) · [**Licence**](LICENSE)
 
 The pieces have unit side length. Each can rotate and translate independently. They must fit in a closed disk and may touch along their boundaries. The proofs determine the smallest radius, the maximum number of pieces at that radius, and every optimal arrangement in the five cases below.
 
 ![The ten-square packing has six movable centers, eleven has one, and twelve is rigid. Four hexagons occur in opposite pairs. Five hexagon centers form a regular pentagon.](.github/packings.svg)
 
 Gold marks the squares whose centers can vary after fixing a common frame. The dashed pentagon joins the centers of five regular hexagons.
+
+The [historical guide](https://github.com/Kiaelen/packing-in-disks/blob/main/guide/README.md#one-through-nine) links the earlier proofs for each count from one to nine. For the mathematical ideas behind these projects, see [how the argument passes from individual tiles to pairs](https://github.com/Kiaelen/packing-in-disks/blob/main/guide/README.md#from-individual-tiles-to-pairs).
 
 ## Choose a project
 
