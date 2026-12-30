@@ -20,7 +20,7 @@ The links go directly to the statements, proofs and comparison settings. Each ro
 | [11 squares](eleven/README.md) | 10 theorems · exact algebraic radius, free height, stability and variable sides | [Statements](eleven/Challenge.lean) · [Proofs](eleven/Solution.lean) | [Compare](eleven/comparator.json) · [Provenance](eleven/formalization.yaml) |
 | [12 squares](TwelvePort/README.md) | 6 theorems · unique cross and variable sides | [Statements](Challenge.lean) · [Proofs](Solution.lean) | [Compare](comparator.json) · [Provenance](formalization.yaml) |
 | [4 and 5 regular hexagons](hexagons/README.md) | 3 theorems per case · minimum, capacity and uniqueness | [Statements](hexagons/Challenge.lean) · [Proofs](hexagons/Solution.lean) | [Compare](hexagons/comparator.json) · [Provenance](hexagons/formalization.yaml) |
-| [General $n$ · dyadic grid](dyadic/README.md) | 8 theorems · grid bounds, error estimates and upper witnesses for 10 and 11 | [Statements](dyadic/Challenge.lean) · [Proofs](dyadic/Solution.lean) | [Compare](dyadic/comparator.json) · [Provenance](dyadic/formalization.yaml) |
+| [General n · dyadic grid](dyadic/README.md) | 8 theorems · grid bounds, error estimates and upper witnesses for 10 and 11 | [Statements](dyadic/Challenge.lean) · [Proofs](dyadic/Solution.lean) | [Compare](dyadic/comparator.json) · [Provenance](dyadic/formalization.yaml) |
 <!-- Append new formal projects here. Public certificates and registration links belong in the companion VERIFICATION.md. -->
 
 The [large-scale packing drafts](https://github.com/Kiaelen/packing-in-disks/tree/main/general-n-asymptotics) are separate research. The grid comparison covers the declarations listed in its configuration.
