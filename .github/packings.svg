@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="304" viewBox="0 0 1160 304" role="img" aria-labelledby="title description">
+<title id="title">Five optimal disk packings of unit-side polygons</title>
+<desc id="description">Gold squares can move. Six centers vary with ten squares and one with eleven. Twelve squares form a rigid cross. Four hexagons form two opposite pairs. Five hexagon centers form a regular pentagon, traced with a dashed line.</desc>
+<rect width="1160" height="304" rx="16" fill="#f4f8fa"/>
+<path d="M 696 22 V 282" stroke="#c6d4de" stroke-width="1.5"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" text-anchor="middle">
+<g stroke-linejoin="round"><circle cx="116" cy="123" r="86.9741" fill="#fff" stroke="#293f55" stroke-width="2.3"/>
+<polygon points="54.5000,184.5000 95.5000,184.5000 95.5000,143.5000 54.5000,143.5000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="54.5000,102.5000 95.5000,102.5000 95.5000,61.5000 54.5000,61.5000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="136.5000,184.5000 177.5000,184.5000 177.5000,143.5000 136.5000,143.5000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="136.5000,102.5000 177.5000,102.5000 177.5000,61.5000 136.5000,61.5000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="95.5000,86.1000 136.5000,86.1000 136.5000,45.1000 95.5000,45.1000" fill="#ffcd77" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="95.5000,193.5200 136.5000,193.5200 136.5000,152.5200 95.5000,152.5200" fill="#ffcd77" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="31.9500,143.5000 72.9500,143.5000 72.9500,102.5000 31.9500,102.5000" fill="#ffcd77" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="74.3850,143.5000 115.3850,143.5000 115.3850,102.5000 74.3850,102.5000" fill="#ffcd77" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="116.6150,143.5000 157.6150,143.5000 157.6150,102.5000 116.6150,102.5000" fill="#ffcd77" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="159.0500,143.5000 200.0500,143.5000 200.0500,102.5000 159.0500,102.5000" fill="#ffcd77" stroke="#1c5479" stroke-width="1.65"/>
+<text x="116" y="255" fill="#152f47" font-size="22" font-weight="bold">10 squares</text>
+<text x="116" y="282" fill="#1c5479" font-size="18">Six parameters</text></g>
+<g stroke-linejoin="round"><circle cx="348" cy="123" r="90.7685" fill="#fff" stroke="#293f55" stroke-width="2.3"/>
+<polygon points="388.0254,163.9122 429.0254,163.9122 429.0254,122.9122 388.0254,122.9122" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="347.0254,165.6476 388.0254,165.6476 388.0254,124.6476 347.0254,124.6476" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="387.9365,122.9122 428.9365,122.9122 428.9365,81.9122 387.9365,81.9122" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="260.3199,99.5238 296.5066,118.7987 315.7816,82.6120 279.5948,63.3371" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="347.8599,71.3357 385.5382,87.5020 401.7045,49.8238 364.0263,33.6575" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="301.2422,200.7987 342.2422,200.7987 342.2422,159.7987 301.2422,159.7987" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="306.0254,158.1955 347.0254,158.1955 347.0254,117.1955 306.0254,117.1955" fill="#ffcd77" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="330.4520,108.4812 368.1302,124.6476 384.2965,86.9693 346.6183,70.8030" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="342.2422,206.6476 383.2422,206.6476 383.2422,165.6476 342.2422,165.6476" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="265.0254,159.7987 306.0254,159.7987 306.0254,118.7987 265.0254,118.7987" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="298.7164,73.5222 334.9031,92.7971 354.1780,56.6104 317.9913,37.3355" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<text x="348" y="255" fill="#152f47" font-size="22" font-weight="bold">11 squares</text>
+<text x="348" y="282" fill="#1c5479" font-size="18">One free height</text></g>
+<g stroke-linejoin="round"><circle cx="580" cy="123" r="91.6788" fill="#fff" stroke="#293f55" stroke-width="2.3"/>
+<polygon points="498.0000,164.0000 539.0000,164.0000 539.0000,123.0000 498.0000,123.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="498.0000,123.0000 539.0000,123.0000 539.0000,82.0000 498.0000,82.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="539.0000,205.0000 580.0000,205.0000 580.0000,164.0000 539.0000,164.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="539.0000,164.0000 580.0000,164.0000 580.0000,123.0000 539.0000,123.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="539.0000,123.0000 580.0000,123.0000 580.0000,82.0000 539.0000,82.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="539.0000,82.0000 580.0000,82.0000 580.0000,41.0000 539.0000,41.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="580.0000,205.0000 621.0000,205.0000 621.0000,164.0000 580.0000,164.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="580.0000,164.0000 621.0000,164.0000 621.0000,123.0000 580.0000,123.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="580.0000,123.0000 621.0000,123.0000 621.0000,82.0000 580.0000,82.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="580.0000,82.0000 621.0000,82.0000 621.0000,41.0000 580.0000,41.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="621.0000,164.0000 662.0000,164.0000 662.0000,123.0000 621.0000,123.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<polygon points="621.0000,123.0000 662.0000,123.0000 662.0000,82.0000 621.0000,82.0000" fill="#c4e2f5" stroke="#1c5479" stroke-width="1.65"/>
+<text x="580" y="255" fill="#152f47" font-size="22" font-weight="bold">12 squares</text>
+<text x="580" y="282" fill="#1c5479" font-size="18">Rigid cross</text></g>
+<g stroke-linejoin="round"><circle cx="812" cy="123" r="91.8237" fill="#fff" stroke="#293f55" stroke-width="2.3"/>
+<polygon points="901.5061,143.5000 901.5061,102.5000 865.9990,82.0000 830.4920,102.5000 830.4920,143.5000 865.9990,164.0000" fill="#b5e6da" stroke="#126259" stroke-width="1.65"/>
+<polygon points="793.5080,143.5000 793.5080,102.5000 758.0010,82.0000 722.4939,102.5000 722.4939,143.5000 758.0010,164.0000" fill="#b5e6da" stroke="#126259" stroke-width="1.65"/>
+<polygon points="847.5070,92.6763 847.5070,51.6763 812.0000,31.1763 776.4930,51.6763 776.4930,92.6763 812.0000,113.1763" fill="#b5e6da" stroke="#126259" stroke-width="1.65"/>
+<polygon points="847.5070,194.3237 847.5070,153.3237 812.0000,132.8237 776.4930,153.3237 776.4930,194.3237 812.0000,214.8237" fill="#b5e6da" stroke="#126259" stroke-width="1.65"/>
+<text x="812" y="255" fill="#152f47" font-size="22" font-weight="bold">4 hexagons</text>
+<text x="812" y="282" fill="#126259" font-size="18">Two pairs</text></g>
+<g stroke-linejoin="round"><circle cx="1044" cy="123" r="101.3253" fill="#fff" stroke="#293f55" stroke-width="2.3"/>
+<polygon points="1064.5000,23.7701 1023.5000,23.7701 1003.0000,59.2771 1023.5000,94.7842 1064.5000,94.7842 1085.0000,59.2771" fill="#b5e6da" stroke="#126259" stroke-width="1.65"/>
+<polygon points="955.9616,72.8396 943.2919,111.8329 970.7263,142.3019 1010.8303,133.7775 1023.5000,94.7842 996.0656,64.3152" fill="#b5e6da" stroke="#126259" stroke-width="1.65"/>
+<polygon points="969.0893,191.2291 1002.2590,215.3283 1039.7143,198.6521 1044.0000,157.8767 1010.8303,133.7775 973.3749,150.4537" fill="#b5e6da" stroke="#126259" stroke-width="1.65"/>
+<polygon points="1085.7410,215.3283 1118.9107,191.2291 1114.6251,150.4537 1077.1697,133.7775 1044.0000,157.8767 1048.2857,198.6521" fill="#b5e6da" stroke="#126259" stroke-width="1.65"/>
+<polygon points="1144.7081,111.8329 1132.0384,72.8396 1091.9344,64.3152 1064.5000,94.7842 1077.1697,133.7775 1117.2737,142.3019" fill="#b5e6da" stroke="#126259" stroke-width="1.65"/>
+<polygon points="1044.0000,59.2771 983.3959,103.3085 1006.5446,174.5529 1081.4554,174.5529 1104.6041,103.3085" fill="none" stroke="#126259" stroke-dasharray="5 4" stroke-width="1.6"/>
+<circle cx="1044.0000" cy="59.2771" r="3" fill="#126259"/>
+<circle cx="983.3959" cy="103.3085" r="3" fill="#126259"/>
+<circle cx="1006.5446" cy="174.5529" r="3" fill="#126259"/>
+<circle cx="1081.4554" cy="174.5529" r="3" fill="#126259"/>
+<circle cx="1104.6041" cy="103.3085" r="3" fill="#126259"/>
+<text x="1044" y="255" fill="#152f47" font-size="22" font-weight="bold">5 hexagons</text>
+<text x="1044" y="282" fill="#126259" font-size="18">Pentagonal centers</text></g>
+</g>
+</svg>

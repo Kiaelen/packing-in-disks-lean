@@ -1,65 +1,54 @@
-# Packing in disks
+# Packing in disks · Lean proofs
 
-The root project covers twelve squares. A [second project](hexagons/) covers four and five regular hexagons. A [third project](dyadic/) proves grid bounds for arbitrary numbers of squares and upper bounds for ten and eleven squares. The [ten-square project](ten/) proves optimality and the full six-parameter equality family, exact capacity, and rigidity for variable side lengths. The [eleven-square project](eleven/) gives the exact minimum, an interval of inequivalent optimal packings, uniform stability, the capacity range and equality for variable sides. Each has its own statement, solution, comparison configuration and provenance.
+[**Papers and figures**](https://github.com/Kiaelen/packing-in-disks#optimal-packings) · [**Certificates and records**](https://github.com/Kiaelen/packing-in-disks/blob/main/VERIFICATION.md#certificates-and-records) · [**Build a proof**](#build-a-proof) · [**Licence**](LICENSE)
 
-The [eleven-square adapter](adapters/ElevenArena.lean) proves equivalence with the open-square isometry model and transfers the exact minimum. The [reproduction notes](eleven/README.md#reproducibility-correction) explain the missing dependency in the earlier snapshot and the changes to peak memory.
+The pieces have unit side length. Each can rotate and translate independently. They must fit in a closed disk and may touch along their boundaries. The proofs determine the smallest radius, the maximum number of pieces at that radius, and every optimal arrangement in the five cases below.
 
-## Twelve freely rotated squares in a disk
+![The ten-square packing has six movable centers, eleven has one, and twelve is rigid. Four hexagons occur in opposite pairs. Five hexagon centers form a regular pentagon.](.github/packings.svg)
 
-[Statement](Challenge.lean) · [Proof](Solution.lean) · [Paper](https://github.com/Kiaelen/packing-in-disks/releases/download/twelve-squares-v1.0.0/Twelve-Squares.pdf) · [Provenance](formalization.yaml)
+Gold marks the squares whose centers can vary after fixing a common frame. The dashed pentagon joins the centers of five regular hexagons.
 
-Twelve closed unit squares with disjoint interiors fit in a closed Euclidean disk of radius $\sqrt{5}$. No smaller radius is possible. For **every** choice of the disk center, the only way to attain this radius, up to a common rotation and relabelling, is to remove the four corners of a four-by-four array. A thirteenth square cannot fit.
+## Choose a project
 
-```text
-  □ □
-□ □ □ □
-□ □ □ □
-  □ □
-```
+The links go directly to the statements, proofs and comparison settings. Each row is a separate Lake project. The twelve-square project builds at the repository root.
 
-Erich Friedman found [this arrangement](https://erich-friedman.github.io/packing/squincir/) in 1997. The mathematical work here is the proof of optimality, the equality analysis and the capacity bound. The last three statements treat the variable-side problem suggested by [MinMax Arena P05](https://minmaxarena.com/en/problems/tilted-squares-in-circle/p05-n12-v2).
+| Project guide | What the comparison covers | Lean files | Configuration |
+| --- | --- | --- | --- |
+| [10 squares](ten/README.md) | 5 theorems · six-parameter family and variable sides | [Statements](ten/Challenge.lean) · [Proofs](ten/Solution.lean) | [Compare](ten/comparator.json) · [Provenance](ten/formalization.yaml) |
+| [11 squares](eleven/README.md) | 10 theorems · exact algebraic radius, free height, stability and variable sides | [Statements](eleven/Challenge.lean) · [Proofs](eleven/Solution.lean) | [Compare](eleven/comparator.json) · [Provenance](eleven/formalization.yaml) |
+| [12 squares](TwelvePort/README.md) | 6 theorems · unique cross and variable sides | [Statements](Challenge.lean) · [Proofs](Solution.lean) | [Compare](comparator.json) · [Provenance](formalization.yaml) |
+| [4 and 5 regular hexagons](hexagons/README.md) | 3 theorems per case · minimum, capacity and uniqueness | [Statements](hexagons/Challenge.lean) · [Proofs](hexagons/Solution.lean) | [Compare](hexagons/comparator.json) · [Provenance](hexagons/formalization.yaml) |
+| [General $n$ · dyadic grid](dyadic/README.md) | 8 theorems · grid bounds, error estimates and upper witnesses for 10 and 11 | [Statements](dyadic/Challenge.lean) · [Proofs](dyadic/Solution.lean) | [Compare](dyadic/comparator.json) · [Provenance](dyadic/formalization.yaml) |
+<!-- Append new formal projects here. Public certificates and registration links belong in the companion VERIFICATION.md. -->
 
-## Six statements to check
+The [large-scale packing drafts](https://github.com/Kiaelen/packing-in-disks/tree/main/general-n-asymptotics) are separate research. The grid comparison covers the declarations listed in its configuration.
 
-All coordinates are real. Write $d$ for the disk center. A square may translate and rotate independently of every other square. Containment includes the whole boundary. Only intersections of **interiors** are forbidden.
+## Where to read the arguments
 
-| Declaration in `DiskSquares` | Meaning |
-| --- | --- |
-| `leastRadius` | Among disks about $d$ that admit twelve unit squares, the least radius is $\sqrt{5}$. This includes existence at that radius. |
-| `rigidity` | In every such packing at equality, subtracting $d$ and applying one rotation identifies the closed and open squares with the specified cells under the same permutation. |
-| `capacity` | Among all finite counts feasible at radius $\sqrt{5}$, the greatest is twelve. Each count has its own unrestricted centers and angles. |
-| `greatestSide` | In a disk of radius one, the greatest positive lower bound achievable simultaneously for the twelve side lengths is $\sqrt{5}/5=1/\sqrt{5}$. |
-| `equalSides` | At this optimum all twelve squared side lengths are $1/5$. |
-| `scaledRigidity` | Recenter an optimal variable-size layout, enlarge by $\sqrt{5}$ and rotate. The closed sets and interiors agree with the same standard array after relabelling. |
+* **Ten squares.** The [three-inner-square exclusion](ten/THREE.md) explains the finite step. The [classification](ten/README.md) gives the exact constraints on the six moving centers.
+* **Eleven squares.** Start with the [26 equations and isolating box](eleven/ElevenModel.lean), then see the two cyclic gap patterns [(2,2,4)](eleven/Proof224.md) and [(2,3,3)](eleven/Proof233.md). The [variable-side proof](eleven/VariableSides.md) handles equality in a unit disk. See the [paper comparison](https://github.com/Kiaelen/packing-in-disks/tree/main/eleven-squares/comparison) and the [build correction](eleven/README.md#reproducibility-correction) when checking an older checkout.
+* **Twelve squares.** The [two radial measures](TwelvePort/README.md#why-the-bound-is-sharp) force equality square by square. [DiskScore](TwelvePort/DiskScore.lean) treats the shortest side in a unit disk.
+* **Regular hexagons.** [Four tiles](hexagons/HexagonFour.lean) force a quarter turn between successive directions. [Five tiles](hexagons/HexagonFive.lean) require a sharper projection estimate.
 
-The code uses pairs of real coordinates. The function `turn` changes to axes parallel to a square's sides. The reference centers are one half of the entries of `grid`. In the variable-size model a half-edge $u$ gives squared side $4\|u\|^2$. The two projection tests use $u$ and its quarter turn. The common bound $s>0$ rules out zero vectors. Maximizing $s$ gives exactly the maximum of the shortest side because each layout has twelve members. The statements concern geometric sets. A quarter turn can change an angle parameter without changing a square.
+## Build a proof
 
-## Why the bound is sharp
-
-Work at the proposed radius. For each square use its own axes, reflect and interchange them as necessary, and write its center relative to the disk center as $(x,y)$ with $0\leq y\leq x$. Its farthest vertex gives $(x+1/2)^2+(y+1/2)^2\leq5$. Call the square inner if $x^2+y^2\leq1$.
-
-1. Weighted arc lengths on concentric circles give a counting inequality. If at most three of twelve squares were inner, the sum would exceed the available mass.
-2. A second radial measure combines arcs and disk areas with nonnegative net density. On inner squares its least score $\alpha$ occurs only at $(1/2,1/2)$. On outer squares its least score $\beta$ occurs only at $(3/2,1/2)$, and $\alpha>\beta$. The reference array covers the support, so the total mass is $4\alpha+8\beta$. Adding the twelve lower bounds forces equality in every term and exactly four inner squares.
-3. Each outer square has a vertex at distance $\sqrt{5}$. The four inner squares meet at the disk center and fill a two-by-two block. The nearest vertex of each outer square must be a side midpoint of that block. The eight available positions are all occupied. If thirteen squares fit, deleting any one of them would always leave exactly four inner squares, which is impossible.
-4. For unequal sizes inscribe squares of the common lower size and rescale. A strictly larger original square would let its inscribed square slide a positive distance at equality, contradicting the discrete choices of center coordinates in its own frame.
-
-The analytic and geometric arguments are in [Core](TwelvePort/Core.lean). [Arithmetic](TwelvePort/Arithmetic.lean) supplies fixed-point operations used in explicit subdivision trees. The [counting](TwelvePort/ProofA.lean), [planar](TwelvePort/ProofC.lean) and [boundary](TwelvePort/ProofE.lean) trees contain 3,127, 2,719 and 284 checked leaves respectively, in 59 source modules. [Theorem](TwelvePort/Theorem.lean) combines them, [DiskScore](TwelvePort/DiskScore.lean) proves the variable-size statements, and [Solution](Solution.lean) presents all six claims in the standalone coordinate model. The inequalities and their extension from boxes to points are proved in Lean. No Python process or external numerical oracle is needed to check them.
-
-## Reproduce the comparison
-
-Use Elan and Git with the pinned Lean 4.37.1 toolchain and [Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). Run the following commands from this directory.
+Install [Elan](https://github.com/leanprover/elan) and Git. Start from a fresh checkout and enter the directory for a single project (`ten`, `eleven`, the repository root, `hexagons` or `dyadic`). Each uses Lean 4.37.1 and its own pinned Lake manifest. For example, to check eleven squares from the repository root, run
 
 ```sh
+cd eleven
 lake exe cache get
-lake build +Challenge +Solution
+lake build Solution
+lake build Challenge
 ```
 
-The first build is substantial. On a memory-constrained machine set `LEAN_NUM_THREADS=1`. The independent statement file imports only Mathlib. Its six deliberate proof holes are questions for Comparator. The solution imports the proof library and has no dependency on that question file. All six local axiom reports list exactly `propext`, `Classical.choice` and `Quot.sound`.
+The first build downloads dependencies. For the large eleven-square build, set `LEAN_NUM_THREADS` to `1` or `2` on memory-limited machines. Build one project at a time.
 
-The [comparison configuration](comparator.json) selects exactly the six declarations above. The manual [full preflight](.github/workflows/palomar.yml) calls Palomar's read-only verification workflow at a pinned revision. A preflight, a registry entry and human peer review are distinct stages. The [earlier release](https://github.com/Kiaelen/packing-in-disks/releases/tag/twelve-squares-v1.0.0) includes the paper, a Lean 4.24.0 version, separate Python cross-checks and checksums. [Prior work](https://github.com/Kiaelen/packing-in-disks/blob/39000e7031b4ec0f16766cced1cc7c1859e17400/PRIOR-WORK.md) describes earlier constructions and formalizations. No claim of priority is made.
+**Which file proves the result?** `Challenge.lean` gives the independent questions with intentional proof placeholders. `Solution.lean` and its imports prove the selected theorems without importing the challenge. Building the solution checks the proof. A separate comparison checks that the statements and their definitions agree and restricts the allowed axioms to `propext`, `Classical.choice` and `Quot.sound`.
+
+The optional [eleven-square adapter](adapters/ElevenArena.lean) proves equivalence with Packing Arena's open-square isometry model. It is outside the ten-theorem comparison. See the [adapter instructions](eleven/README.md#relation-to-the-open-square-formulation) and the [public verification record](https://github.com/Kiaelen/packing-in-disks/blob/main/VERIFICATION.md).
 
 ## Project roles and licence
 
-[Kiaelen](https://github.com/Kiaelen) is the human project author and responsible maintainer. Kiaelen initiated and directed the work, requested independent checks and revisions, and made the publication and licensing decisions. OpenAI Codex agents developed the mathematical arguments, generated the Lean proofs, performed automated checks and prepared the paper and this port. A separate AI-assisted audit prompted revisions to the numerical exposition and the variable-size theorem. No human derivation, independent human proof check or peer review is claimed. The linked manuscript has no personal byline.
+[Kiaelen](https://github.com/Kiaelen) is the human project author and responsible maintainer. Kiaelen directed the work, requested checks and revisions, and made the publication and licensing decisions. OpenAI Codex agents developed the mathematical arguments, generated Lean proofs, performed automated checks and prepared the papers. Gemini agents contributed research, reviews, profiling and Lean proof engineering. Each project's provenance file describes the work in detail. The papers have no personal byline. No human derivation, independent human proof check, peer review or priority is claimed.
 
 The files in this standalone repository are released under [Apache-2.0](LICENSE). The linked papers, earlier repository and external dependencies retain their existing terms.
