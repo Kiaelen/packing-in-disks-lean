@@ -1,6 +1,7 @@
 module
 public import ClearingColdRoad
 @[expose] public section
+set_option Elab.async false
 
 /-! Exact angular projections from a three-link arm. -/
 namespace ElevenPilot.Clearing.Strips

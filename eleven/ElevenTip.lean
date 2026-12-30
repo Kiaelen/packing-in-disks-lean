@@ -1,5 +1,5 @@
 module
-public import ElevenMixed
+public import ElevenTipMixed
 public import ElevenTipCentre
 public import ElevenTipEnd
 
@@ -10,6 +10,7 @@ namespace ElevenPilot.Mixed
 open Twelve.Three
 set_option maxHeartbeats 24000000
 set_option maxRecDepth 32768
+set_option Elab.async false
 
 theorem P0 : Bridge ⟨0,-100000,50000,-50000⟩ ⟨0,-100000,100000,0⟩ := checkPairs_sound Tip.certified Directional.Tip.certified (.cutC (50000) (.cutD (-50000) (.link 0 0) (.cutA (25000) (.cutB (-75000) .void .void) (.cutB (-75000) .void (.cutC (25000) (.cutD (-25000) (.link 8 6) (.link 8 7)) (.cutD (-25000) (.cutA (37500) (.cutB (-62500) .void .void) (.cutB (-62500) .void (.cutC (37500) (.cutD (-37500) (.link 39 32) (.link 39 33)) (.cutD (-37500) (.link 39 41) (.cutA (43750) (.cutB (-56250) .void .void) (.cutB (-56250) .void (.cutC (43750) (.cutD (-31250) (.link 141 114) (.link 141 115)) (.cutD (-31250) (.link 141 126) (.link 141 127))))))))) (.cutA (37500) (.cutB (-62500) .void .void) (.cutB (-62500) .void (.cutC (37500) (.cutD (-12500) (.link 39 34) (.link 39 35)) (.cutD (-12500) (.link 39 43) (.link 39 44)))))))))) (.cutD (-50000) (.link 0 4) (.cutA (25000) (.cutB (-75000) .void .void) (.cutB (-75000) .void (.cutC (75000) (.cutD (-25000) (.link 8 17) (.cutA (37500) (.cutB (-62500) .void .void) (.cutB (-62500) .void (.cutC (62500) (.cutD (-12500) (.link 39 54) (.link 39 55)) (.cutD (-12500) (.link 39 66) (.link 39 67)))))) (.cutD (-25000) (.link 8 23) (.link 8 24))))))) (by decide +kernel)
 theorem P1 : Bridge ⟨0,-50000,50000,0⟩ ⟨0,-100000,50000,-50000⟩ := checkPairs_sound Tip.certified Directional.Tip.certified (.cutA (25000) (.cutB (-25000) (.link 4 0) (.link 5 0)) (.cutB (-25000) (.cutC (25000) (.cutD (-75000) .void .void) (.cutD (-75000) .void (.cutA (37500) (.cutB (-37500) (.link 31 10) (.link 32 10)) (.cutB (-37500) (.link 40 10) (.cutC (37500) (.cutD (-62500) .void .void) (.cutD (-62500) .void (.cutA (43750) (.cutB (-31250) (.link 127 40) (.link 128 40)) (.cutB (-31250) (.link 144 40) (.link 145 40))))))))) (.cutC (25000) (.cutD (-75000) .void .void) (.cutD (-75000) .void (.cutA (37500) (.cutB (-12500) (.link 33 10) (.link 34 10)) (.cutB (-12500) (.link 42 10) (.link 43 10))))))) (by decide +kernel)

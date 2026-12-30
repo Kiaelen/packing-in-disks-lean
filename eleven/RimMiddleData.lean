@@ -2,6 +2,7 @@ module
 public import RimChart
 public import RimTable
 @[expose] public section
+set_option Elab.async false
 namespace ElevenPilot.Pressure.Rim.Track
 set_option maxRecDepth 8192
 set_option maxHeartbeats 600000000

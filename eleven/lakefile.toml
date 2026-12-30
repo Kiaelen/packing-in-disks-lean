@@ -1337,6 +1337,24 @@ name = "ClearingReturns"
 name = "ClearingRouteBase"
 
 [[lean_lib]]
+name = "ClearingRimCore"
+
+[[lean_lib]]
+name = "ClearingRimRates"
+
+[[lean_lib]]
+name = "ClearingHighRows"
+
+[[lean_lib]]
+name = "ClearingHighArm"
+
+[[lean_lib]]
+name = "ClearingFocusArm"
+
+[[lean_lib]]
+name = "ClearingColdRoad"
+
+[[lean_lib]]
 name = "ClearingArmB3"
 
 [[lean_lib]]
@@ -1392,18 +1410,6 @@ name = "ClearingRayBbf1x0s6"
 
 [[lean_lib]]
 name = "ClearingRayBbf1x0s8"
-
-[[lean_lib]]
-name = "ClearingRimCore"
-
-[[lean_lib]]
-name = "ClearingRimRates"
-
-[[lean_lib]]
-name = "ClearingHighRows"
-
-[[lean_lib]]
-name = "ClearingHighArm"
 
 [[lean_lib]]
 name = "ClearingRayBbf1x1s0"
@@ -1875,12 +1881,6 @@ name = "ClearingColdTable"
 
 [[lean_lib]]
 name = "ClearingColdArm0"
-
-[[lean_lib]]
-name = "ClearingFocusArm"
-
-[[lean_lib]]
-name = "ClearingColdRoad"
 
 [[lean_lib]]
 name = "ClearingColdArm1"
@@ -3167,16 +3167,10 @@ name = "ElevenFourCases"
 name = "Eleven1213"
 
 [[lean_lib]]
-name = "ElevenMixScale"
-
-[[lean_lib]]
-name = "ElevenMixSlide"
-
-[[lean_lib]]
-name = "ElevenMixed"
-
-[[lean_lib]]
 name = "ElevenDirectional"
+
+[[lean_lib]]
+name = "ElevenTipMixed"
 
 [[lean_lib]]
 name = "ElevenTipCentre"
@@ -3747,6 +3741,15 @@ name = "ElevenThreshold"
 
 [[lean_lib]]
 name = "ElevenGlobal"
+
+[[lean_lib]]
+name = "ElevenMixScale"
+
+[[lean_lib]]
+name = "ElevenMixSlide"
+
+[[lean_lib]]
+name = "ElevenMixed"
 
 [[lean_lib]]
 name = "ElevenDistinctCenter"

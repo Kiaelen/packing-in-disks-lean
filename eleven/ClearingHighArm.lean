@@ -3,6 +3,7 @@ public import ClearingStock
 public import ClearingHighRows
 public import ClearingRouteBase
 @[expose] public section
+set_option Elab.async false
 
 /-! ## Contributions from the high end of the final outer side
 

@@ -2,6 +2,7 @@ module
 public import RimMiddleBox
 public import RimMiddleData
 @[expose] public section
+set_option Elab.async false
 namespace ElevenPilot.Pressure.Rim.Track
 set_option maxHeartbeats 1800000000
 set_option maxRecDepth 16384

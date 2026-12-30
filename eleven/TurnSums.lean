@@ -5,6 +5,7 @@ namespace ElevenPilot.Short
 open Mesh Front233
 set_option maxHeartbeats 550000000
 set_option maxRecDepth 16384
+set_option Elab.async false
 def starts0 : ℕ := 0x967ff92cffc25998e4ad364967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b840017080025998e4b02e0967ff92cfff25998e4b1624967ff92cfff25998e4b2048967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b840017080025998e4b2680967ff92cfff25998e4b2ab4967ff92cfff25998e4b2db8967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b840017080025998e4b2ffc967ff92cfff25998e4b31c0967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b8400170800
 def ends0 : ℕ := 0x967fe12cfff2569b24b31ac967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002581704b31ac967ff92cfff258b124b31ac967ff92cfff2590244b31ac967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002593404b31ac967ff92cfff25955a4b31ac967ff92cfff2596dc4b31ac967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002597fe4b31ac967ff92cfff2598d64b31ac967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b8400170800
 def starts1 : ℕ := 0x967ff92cffc2598d64ad364967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002598d64b02e0967ff92cfff2598d64b1624967ff92cfff2598d64b2048967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002598d64b2680967ff92cfff2598d64b2ab4967ff92cfff2598d64b2db8967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002598d64b2ffc967ff92cfff2598d64b31ac967ff92cfff2e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b84001708002e10005c2000b8400170800
@@ -311,6 +312,49 @@ def ends (i : ℕ) : ℕ := (if i < 75 then (if i < 37 then (if i < 18 then (if 
 def linked : Bool := each sheet.count (fun i => each sheet.count (fun j =>
   let a := (bounds sheet i j 1).l
   decide (a = Packed.read (starts i) j ∧ a = Packed.read (ends j) i)))
-theorem linked_ok : linked = true := by decide +kernel
+private def Chunk (k i : ℕ) : Prop :=
+  testRange (fun j => decide (sheet.count ≤ j) || (each sheet.count (fun k =>
+    let a := (bounds sheet j k 1).l
+    decide (a = Packed.read (starts j) k ∧ a = Packed.read (ends k) j)))) k i = true
+
+private theorem chunkJoin {k i : ℕ} (a : Chunk k i) (b : Chunk k (i + 2 ^ k)) :
+    Chunk (k + 1) i := by
+  rw [Chunk, testRange, Bool.and_eq_true]
+  exact ⟨a, b⟩
+
+private theorem chunkTail {k i : ℕ} (h : sheet.count ≤ i) : Chunk k i := by
+  rw [Chunk]
+  induction k generalizing i with
+  | zero =>
+    rw [testRange, Bool.or_eq_true, decide_eq_true_eq]
+    exact Or.inl h
+  | succ k ih =>
+    rw [testRange, Bool.and_eq_true]
+    exact ⟨ih h, ih (Nat.le_trans h (Nat.le_add_right i (2 ^ k)))⟩
+
+private theorem sumChunk_0 : Chunk 3 0 := by unfold Chunk; decide +kernel
+private theorem sumChunk_8 : Chunk 3 8 := by unfold Chunk; decide +kernel
+private theorem sumChunk_16 : Chunk 3 16 := by unfold Chunk; decide +kernel
+private theorem sumChunk_24 : Chunk 3 24 := by unfold Chunk; decide +kernel
+private theorem sumChunk_32 : Chunk 3 32 := by unfold Chunk; decide +kernel
+private theorem sumChunk_40 : Chunk 3 40 := by unfold Chunk; decide +kernel
+private theorem sumChunk_48 : Chunk 3 48 := by unfold Chunk; decide +kernel
+private theorem sumChunk_56 : Chunk 3 56 := by unfold Chunk; decide +kernel
+private theorem sumChunk_64 : Chunk 3 64 := by unfold Chunk; decide +kernel
+private theorem sumChunk_72 : Chunk 3 72 := by unfold Chunk; decide +kernel
+private theorem sumChunk_80 : Chunk 3 80 := by unfold Chunk; decide +kernel
+private theorem sumChunk_88 : Chunk 3 88 := by unfold Chunk; decide +kernel
+private theorem sumChunk_96 : Chunk 3 96 := by unfold Chunk; decide +kernel
+private theorem sumChunk_104 : Chunk 3 104 := by unfold Chunk; decide +kernel
+private theorem sumChunk_112 : Chunk 3 112 := by unfold Chunk; decide +kernel
+private theorem sumChunk_120 : Chunk 3 120 := by unfold Chunk; decide +kernel
+private theorem sumChunk_128 : Chunk 3 128 := by unfold Chunk; decide +kernel
+private theorem sumChunk_136 : Chunk 3 136 := by unfold Chunk; decide +kernel
+private theorem sumChunk_144 : Chunk 3 144 := by unfold Chunk; decide +kernel
+
+theorem linked_ok : linked = true := by
+  unfold linked
+  change Chunk 8 0
+  exact (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin sumChunk_0 sumChunk_8) (chunkJoin sumChunk_16 sumChunk_24)) (chunkJoin (chunkJoin sumChunk_32 sumChunk_40) (chunkJoin sumChunk_48 sumChunk_56))) (chunkJoin (chunkJoin (chunkJoin sumChunk_64 sumChunk_72) (chunkJoin sumChunk_80 sumChunk_88)) (chunkJoin (chunkJoin sumChunk_96 sumChunk_104) (chunkJoin sumChunk_112 sumChunk_120)))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin sumChunk_128 sumChunk_136) (chunkJoin sumChunk_144 (chunkTail (by decide : sheet.count ≤ 152)))) (chunkTail (by decide : sheet.count ≤ 160))) (chunkTail (by decide : sheet.count ≤ 192))))
 
 end ElevenPilot.Short

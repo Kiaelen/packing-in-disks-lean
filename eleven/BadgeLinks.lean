@@ -6,6 +6,7 @@ namespace ElevenPilot.Badge
 open Mesh Front233
 set_option maxHeartbeats 1800000000
 set_option maxRecDepth 16384
+set_option Elab.async false
 def links0 : ℕ := 0x967ff9dbba025998e76ee80967ff9dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba025998e76ee80967ff9dbba025998e76ee80967ff9dbba025998e76ee80967ff9dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba025998e76ee80967ff9dbba025998e76ee80967ff9dbba025998e76ee80967ff9dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba025998e76ee80967ff92cfff25998e4b31c0967ff92cfff3b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba0
 def returns0 : ℕ := 0x967fe12cfff2569b24b31ac967ff92cfff3b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba02581704b31ac967ff92cfff258b124b31ac967ff92cfff2590244b31ac967ff92cfff3b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba02593404b31ac967ff92cfff25955a4b31ac967ff92cfff2596dc4b31ac967ff92cfff3b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba02597fe4b31ac967ff92cfff2598d64b31ac967ff92cfff3b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba0
 def links1 : ℕ := 0x967ff9dbba02598d676ee80967ff9dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba02598d676ee80967ff9dbba02598d676ee80967ff9dbba02598d676ee80967ff9dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba02598d676ee80967ff9dbba02598d676ee80967ff9dbba02598d676ee80967ff9dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba02598d676ee80967ff92cfff2598d64b31ac967ff92cfff3b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba0
@@ -316,7 +317,65 @@ def validLinks (i j : ℕ) : Bool :=
   (!proper a || decide (Packed.read (links i) j = a.l)) &&
   (!proper b || decide (Packed.read (returns j) i = b.l))
 
+private def Chunk (k i : ℕ) : Prop :=
+  testRange (fun j => decide (sheet.count ≤ j) || each sheet.count (validLinks j)) k i = true
+
+private theorem chunkJoin {k i : ℕ} (a : Chunk k i) (b : Chunk k (i + 2 ^ k)) :
+    Chunk (k + 1) i := by
+  rw [Chunk, testRange, Bool.and_eq_true]
+  exact ⟨a, b⟩
+
+private theorem chunkTail {k i : ℕ} (h : sheet.count ≤ i) : Chunk k i := by
+  rw [Chunk]
+  induction k generalizing i with
+  | zero =>
+    rw [testRange, Bool.or_eq_true, decide_eq_true_eq]
+    exact Or.inl h
+  | succ k ih =>
+    rw [testRange, Bool.and_eq_true]
+    exact ⟨ih h, ih (Nat.le_trans h (Nat.le_add_right i (2 ^ k)))⟩
+
+private theorem linkChunk_0 : Chunk 2 0 := by unfold Chunk; decide +kernel
+private theorem linkChunk_4 : Chunk 2 4 := by unfold Chunk; decide +kernel
+private theorem linkChunk_8 : Chunk 2 8 := by unfold Chunk; decide +kernel
+private theorem linkChunk_12 : Chunk 2 12 := by unfold Chunk; decide +kernel
+private theorem linkChunk_16 : Chunk 2 16 := by unfold Chunk; decide +kernel
+private theorem linkChunk_20 : Chunk 2 20 := by unfold Chunk; decide +kernel
+private theorem linkChunk_24 : Chunk 2 24 := by unfold Chunk; decide +kernel
+private theorem linkChunk_28 : Chunk 2 28 := by unfold Chunk; decide +kernel
+private theorem linkChunk_32 : Chunk 2 32 := by unfold Chunk; decide +kernel
+private theorem linkChunk_36 : Chunk 2 36 := by unfold Chunk; decide +kernel
+private theorem linkChunk_40 : Chunk 2 40 := by unfold Chunk; decide +kernel
+private theorem linkChunk_44 : Chunk 2 44 := by unfold Chunk; decide +kernel
+private theorem linkChunk_48 : Chunk 2 48 := by unfold Chunk; decide +kernel
+private theorem linkChunk_52 : Chunk 2 52 := by unfold Chunk; decide +kernel
+private theorem linkChunk_56 : Chunk 2 56 := by unfold Chunk; decide +kernel
+private theorem linkChunk_60 : Chunk 2 60 := by unfold Chunk; decide +kernel
+private theorem linkChunk_64 : Chunk 2 64 := by unfold Chunk; decide +kernel
+private theorem linkChunk_68 : Chunk 2 68 := by unfold Chunk; decide +kernel
+private theorem linkChunk_72 : Chunk 2 72 := by unfold Chunk; decide +kernel
+private theorem linkChunk_76 : Chunk 2 76 := by unfold Chunk; decide +kernel
+private theorem linkChunk_80 : Chunk 2 80 := by unfold Chunk; decide +kernel
+private theorem linkChunk_84 : Chunk 2 84 := by unfold Chunk; decide +kernel
+private theorem linkChunk_88 : Chunk 2 88 := by unfold Chunk; decide +kernel
+private theorem linkChunk_92 : Chunk 2 92 := by unfold Chunk; decide +kernel
+private theorem linkChunk_96 : Chunk 2 96 := by unfold Chunk; decide +kernel
+private theorem linkChunk_100 : Chunk 2 100 := by unfold Chunk; decide +kernel
+private theorem linkChunk_104 : Chunk 2 104 := by unfold Chunk; decide +kernel
+private theorem linkChunk_108 : Chunk 2 108 := by unfold Chunk; decide +kernel
+private theorem linkChunk_112 : Chunk 2 112 := by unfold Chunk; decide +kernel
+private theorem linkChunk_116 : Chunk 2 116 := by unfold Chunk; decide +kernel
+private theorem linkChunk_120 : Chunk 2 120 := by unfold Chunk; decide +kernel
+private theorem linkChunk_124 : Chunk 2 124 := by unfold Chunk; decide +kernel
+private theorem linkChunk_128 : Chunk 2 128 := by unfold Chunk; decide +kernel
+private theorem linkChunk_132 : Chunk 2 132 := by unfold Chunk; decide +kernel
+private theorem linkChunk_136 : Chunk 2 136 := by unfold Chunk; decide +kernel
+private theorem linkChunk_140 : Chunk 2 140 := by unfold Chunk; decide +kernel
+private theorem linkChunk_144 : Chunk 2 144 := by unfold Chunk; decide +kernel
+private theorem linkChunk_148 : Chunk 2 148 := by unfold Chunk; decide +kernel
+
 theorem links_ok : each sheet.count (fun i => each sheet.count (validLinks i)) = true := by
-  decide +kernel
+  change Chunk 8 0
+  exact (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin linkChunk_0 linkChunk_4) (chunkJoin linkChunk_8 linkChunk_12)) (chunkJoin (chunkJoin linkChunk_16 linkChunk_20) (chunkJoin linkChunk_24 linkChunk_28))) (chunkJoin (chunkJoin (chunkJoin linkChunk_32 linkChunk_36) (chunkJoin linkChunk_40 linkChunk_44)) (chunkJoin (chunkJoin linkChunk_48 linkChunk_52) (chunkJoin linkChunk_56 linkChunk_60)))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin linkChunk_64 linkChunk_68) (chunkJoin linkChunk_72 linkChunk_76)) (chunkJoin (chunkJoin linkChunk_80 linkChunk_84) (chunkJoin linkChunk_88 linkChunk_92))) (chunkJoin (chunkJoin (chunkJoin linkChunk_96 linkChunk_100) (chunkJoin linkChunk_104 linkChunk_108)) (chunkJoin (chunkJoin linkChunk_112 linkChunk_116) (chunkJoin linkChunk_120 linkChunk_124))))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin linkChunk_128 linkChunk_132) (chunkJoin linkChunk_136 linkChunk_140)) (chunkJoin (chunkJoin linkChunk_144 linkChunk_148) (chunkTail (by decide : sheet.count ≤ 152)))) (chunkTail (by decide : sheet.count ≤ 160))) (chunkTail (by decide : sheet.count ≤ 192))))
 
 end ElevenPilot.Badge

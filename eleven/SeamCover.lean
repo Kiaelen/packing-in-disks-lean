@@ -9,6 +9,7 @@ namespace ElevenPilot.Pressure.Seam
 open StarterPanel
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2500000000
+set_option Elab.async false
 def rowPage (i : ℕ) : ℕ :=
   (if i < 3 then
   (if i < 1 then
@@ -475,8 +476,85 @@ def frame : Chart where
 
 theorem enclosure : follows frame frame.plan start = true := by decide +kernel
 
-theorem angles : each frame.count (fun i => (frame.item i).check chart 10) = true :=
-  by decide +kernel
+/- Recompute only a few angular tests in each kernel reduction.
+   The merge rule reconstructs exactly the original binary interval. -/
+private def ArcRun (k i : ℕ) : Prop :=
+  testRange (fun j => decide (frame.count ≤ j) || (frame.item j).check chart 10) k i = true
+
+private theorem chunkJoin {k i : ℕ} (a : ArcRun k i) (b : ArcRun k (i + 2 ^ k)) :
+    ArcRun (k + 1) i := by
+  rw [ArcRun, testRange, Bool.and_eq_true]
+  exact ⟨a, b⟩
+
+private theorem chunkTail {k i : ℕ} (h : frame.count ≤ i) : ArcRun k i := by
+  rw [ArcRun]
+  induction k generalizing i with
+  | zero =>
+    rw [testRange, Bool.or_eq_true, decide_eq_true_eq]
+    exact Or.inl h
+  | succ k ih =>
+    rw [testRange, Bool.and_eq_true]
+    exact ⟨ih h, ih (Nat.le_trans h (Nat.le_add_right i (2 ^ k)))⟩
+
+private theorem a0 : ArcRun 2 0 := by unfold ArcRun; decide +kernel
+private theorem a4 : ArcRun 2 4 := by unfold ArcRun; decide +kernel
+private theorem a8 : ArcRun 2 8 := by unfold ArcRun; decide +kernel
+private theorem a12 : ArcRun 2 12 := by unfold ArcRun; decide +kernel
+private theorem a16 : ArcRun 2 16 := by unfold ArcRun; decide +kernel
+private theorem a20 : ArcRun 2 20 := by unfold ArcRun; decide +kernel
+private theorem a24 : ArcRun 2 24 := by unfold ArcRun; decide +kernel
+private theorem a28 : ArcRun 2 28 := by unfold ArcRun; decide +kernel
+private theorem a32 : ArcRun 2 32 := by unfold ArcRun; decide +kernel
+private theorem a36 : ArcRun 2 36 := by unfold ArcRun; decide +kernel
+private theorem a40 : ArcRun 2 40 := by unfold ArcRun; decide +kernel
+private theorem a44 : ArcRun 2 44 := by unfold ArcRun; decide +kernel
+private theorem a48 : ArcRun 2 48 := by unfold ArcRun; decide +kernel
+private theorem a52 : ArcRun 2 52 := by unfold ArcRun; decide +kernel
+private theorem a56 : ArcRun 2 56 := by unfold ArcRun; decide +kernel
+private theorem a60 : ArcRun 2 60 := by unfold ArcRun; decide +kernel
+private theorem a64 : ArcRun 2 64 := by unfold ArcRun; decide +kernel
+private theorem a68 : ArcRun 2 68 := by unfold ArcRun; decide +kernel
+private theorem a72 : ArcRun 2 72 := by unfold ArcRun; decide +kernel
+private theorem a76 : ArcRun 2 76 := by unfold ArcRun; decide +kernel
+private theorem a80 : ArcRun 2 80 := by unfold ArcRun; decide +kernel
+private theorem a84 : ArcRun 2 84 := by unfold ArcRun; decide +kernel
+private theorem a88 : ArcRun 2 88 := by unfold ArcRun; decide +kernel
+private theorem a92 : ArcRun 2 92 := by unfold ArcRun; decide +kernel
+private theorem a96 : ArcRun 2 96 := by unfold ArcRun; decide +kernel
+private theorem a100 : ArcRun 2 100 := by unfold ArcRun; decide +kernel
+private theorem a104 : ArcRun 2 104 := by unfold ArcRun; decide +kernel
+private theorem a108 : ArcRun 2 108 := by unfold ArcRun; decide +kernel
+private theorem a112 : ArcRun 2 112 := by unfold ArcRun; decide +kernel
+private theorem a116 : ArcRun 2 116 := by unfold ArcRun; decide +kernel
+private theorem a120 : ArcRun 2 120 := by unfold ArcRun; decide +kernel
+private theorem a124 : ArcRun 2 124 := by unfold ArcRun; decide +kernel
+private theorem a128 : ArcRun 2 128 := by unfold ArcRun; decide +kernel
+private theorem a132 : ArcRun 2 132 := by unfold ArcRun; decide +kernel
+private theorem a136 : ArcRun 2 136 := by unfold ArcRun; decide +kernel
+private theorem a140 : ArcRun 2 140 := by unfold ArcRun; decide +kernel
+private theorem a144 : ArcRun 2 144 := by unfold ArcRun; decide +kernel
+private theorem a148 : ArcRun 2 148 := by unfold ArcRun; decide +kernel
+private theorem a152 : ArcRun 2 152 := by unfold ArcRun; decide +kernel
+private theorem a156 : ArcRun 2 156 := by unfold ArcRun; decide +kernel
+private theorem a160 : ArcRun 2 160 := by unfold ArcRun; decide +kernel
+private theorem a164 : ArcRun 2 164 := by unfold ArcRun; decide +kernel
+private theorem a168 : ArcRun 2 168 := by unfold ArcRun; decide +kernel
+private theorem a172 : ArcRun 2 172 := by unfold ArcRun; decide +kernel
+private theorem a176 : ArcRun 2 176 := by unfold ArcRun; decide +kernel
+private theorem a180 : ArcRun 2 180 := by unfold ArcRun; decide +kernel
+private theorem a184 : ArcRun 2 184 := by unfold ArcRun; decide +kernel
+private theorem a188 : ArcRun 2 188 := by unfold ArcRun; decide +kernel
+private theorem a192 : ArcRun 2 192 := by unfold ArcRun; decide +kernel
+private theorem a196 : ArcRun 2 196 := by unfold ArcRun; decide +kernel
+private theorem a200 : ArcRun 2 200 := by unfold ArcRun; decide +kernel
+private theorem a204 : ArcRun 2 204 := by unfold ArcRun; decide +kernel
+private theorem a208 : ArcRun 2 208 := by unfold ArcRun; decide +kernel
+private theorem a212 : ArcRun 2 212 := by unfold ArcRun; decide +kernel
+private theorem a216 : ArcRun 2 216 := by unfold ArcRun; decide +kernel
+
+theorem angles : each frame.count (fun i => (frame.item i).check chart 10) = true := by
+  change ArcRun 8 0
+  exact (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin a0 a4) (chunkJoin a8 a12)) (chunkJoin (chunkJoin a16 a20) (chunkJoin a24 a28))) (chunkJoin (chunkJoin (chunkJoin a32 a36) (chunkJoin a40 a44)) (chunkJoin (chunkJoin a48 a52) (chunkJoin a56 a60)))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin a64 a68) (chunkJoin a72 a76)) (chunkJoin (chunkJoin a80 a84) (chunkJoin a88 a92))) (chunkJoin (chunkJoin (chunkJoin a96 a100) (chunkJoin a104 a108)) (chunkJoin (chunkJoin a112 a116) (chunkJoin a120 a124))))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin a128 a132) (chunkJoin a136 a140)) (chunkJoin (chunkJoin a144 a148) (chunkJoin a152 a156))) (chunkJoin (chunkJoin (chunkJoin a160 a164) (chunkJoin a168 a172)) (chunkJoin (chunkJoin a176 a180) (chunkJoin a184 a188)))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin a192 a196) (chunkJoin a200 a204)) (chunkJoin (chunkJoin a208 a212) (chunkJoin a216 (chunkTail (by decide : frame.count ≤ 220))))) (chunkTail (by decide : frame.count ≤ 224)))))
 
 theorem checked : Valid frame chart Soft233.table.depth :=
   ⟨enclosure,fun i hi => each_sound angles i hi⟩

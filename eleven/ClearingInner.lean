@@ -1,6 +1,7 @@
 module
 public import ClearingSweep
 @[expose] public section
+set_option Elab.async false
 namespace ElevenPilot.Clearing.Ring
 noncomputable section
 set_option maxHeartbeats 600000000

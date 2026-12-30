@@ -27,6 +27,7 @@ public import ClearingLanesF3
 public import ClearingLanesF4
 public import ClearingLanesF5
 @[expose] public section
+set_option Elab.async false
 
 /-! From four central intervals to the simultaneous eight-site bounds. -/
 

@@ -1,6 +1,8 @@
 module
 public import ClearingHighArm
+public import ClearingColdRoad
 @[expose] public section
+set_option Elab.async false
 namespace ElevenPilot.Clearing.Strips
 open Arm
 noncomputable section
@@ -138,8 +140,17 @@ def brf1x2e2s1_final : List Return := [⟨![⟨0,94000000,-109801093000000,13409
   ⟨0,0,0,0⟩,
   ⟨0,0,0,0⟩],[1281524301827,5272075698193]⟩]
 
+private theorem brf1x2e2s1_initial : ColdRoad.warm brf1x2e2s1_road brf1x2e2s1_domain 4 5 6 0 38336=true := by decide +kernel
+private theorem brf1x2e2s1_slice0 : ColdRoad.slice brf1x2e2s1_road 0 2=true := by decide +kernel
+private theorem brf1x2e2s1_slice2 : ColdRoad.slice brf1x2e2s1_road 2 2=true := by decide +kernel
+private theorem brf1x2e2s1_slice4 : ColdRoad.slice brf1x2e2s1_road 4 2=true := by decide +kernel
+private theorem brf1x2e2s1_middle : ColdRoad.slice brf1x2e2s1_road 0 6=true := (ColdRoad.combine brf1x2e2s1_slice0 (ColdRoad.combine brf1x2e2s1_slice2 brf1x2e2s1_slice4))
+private theorem brf1x2e2s1_last : across (fun a => closeHigh atlas a brf1x2e2s1_road.last) brf1x2e2s1_road.two brf1x2e2s1_final=true := by decide +kernel
+
 theorem brf1x2e2s1_checked :
-    rightHigh atlas brf1x2e2s1_domain brf1x2e2s1_road brf1x2e2s1_final=true := by decide +kernel
+    rightHigh atlas brf1x2e2s1_domain brf1x2e2s1_road brf1x2e2s1_final=true := by
+  rw [rightHigh,Bool.and_eq_true]
+  exact ⟨ColdRoad.enter brf1x2e2s1_initial brf1x2e2s1_middle rfl,brf1x2e2s1_last⟩
 
 theorem brf1x2e2s1_holds {F : Sites} (h : Source F) (v : Located brf1x2e2s1_domain F) :
     brf1x2e2s1.Holds F :=

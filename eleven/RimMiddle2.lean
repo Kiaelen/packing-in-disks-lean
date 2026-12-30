@@ -1,6 +1,7 @@
 module
 public import RimRadius
 @[expose] public section
+set_option Elab.async false
 namespace ElevenPilot.Pressure.Rim.Track
 set_option maxHeartbeats 800000000
 set_option maxRecDepth 16384

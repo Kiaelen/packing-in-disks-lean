@@ -2,8 +2,10 @@ module
 public import ShortProof
 @[expose] public section
 namespace ElevenPilot.Short
+open Real Twelve Twelve.Three Mesh Front233 StarterPanel
 set_option maxHeartbeats 500000000
 set_option maxRecDepth 16384
+set_option Elab.async false
 private def path68_0 : Script := (.divide .t true (-2500) (.hit .q) (.tidy (.hit .t)))
 private def path68_1 : Script := (.divide .u false (62500) (.hit .t) (.tidy (.hit .u)))
 private def path68_2 : Script := (.divide .q false (62500) (.hit .q) (.tidy (.divide .u false (57500) (.hit .t) (.tidy (.hit .u)))))
@@ -203,6 +205,73 @@ private def path68_195 : Script := (.divide .t true (32500) (.hit .q) (.tidy (.n
 private def path68_196 : Script := (.divide .t true (32500) (.hit .q) (.tidy (.next (.price 153 146) .t false (210454) .stop)))
 private def path68_197 : Script := (.divide .t true (32500) (.hit .q) (.tidy (.next (.price 153 148) .t false (214087) .stop)))
 private def script68 (j k : ℕ) : Script := (if j < 124 then (if j < 105 then (if j < 86 then (if j < 52 then (if j < 49 then (if k < 143 then path68_3 else (if k < 149 then path68_2 else path68_1)) else (if j < 50 then (if k < 149 then path68_0 else path68_1) else (if k < 140 then path68_3 else path68_4))) else (if j < 73 then (if k < 143 then (if k < 141 then (if k < 140 then path68_8 else path68_9) else (if k < 142 then path68_5 else path68_10)) else (if k < 146 then (if k < 144 then path68_6 else path68_8) else (if k < 148 then path68_8 else (if k < 149 then path68_8 else path68_7)))) else (if j < 77 then (if k < 140 then path68_11 else path68_4) else (if k < 140 then path68_12 else path68_4)))) else (if j < 102 then (if j < 94 then (if k < 145 then (if k < 131 then path68_192 else (if k < 143 then path68_193 else path68_194)) else (if k < 147 then path68_195 else (if k < 149 then path68_196 else path68_197))) else (if j < 100 then path68_4 else (if k < 134 then path68_13 else path68_4))) else (if j < 103 then path68_14 else (if j < 104 then path68_15 else (if k < 124 then (if k < 120 then path68_16 else path68_17) else (if k < 128 then path68_18 else (if k < 134 then path68_19 else path68_20))))))) else (if j < 115 then (if j < 111 then (if j < 106 then (if k < 138 then (if k < 128 then path68_4 else path68_21) else (if k < 140 then path68_22 else path68_4)) else (if j < 107 then (if k < 134 then (if k < 120 then (if k < 118 then path68_4 else path68_23) else (if k < 124 then path68_24 else (if k < 128 then path68_25 else path68_26))) else (if k < 138 then (if k < 136 then path68_27 else path68_4) else (if k < 140 then path68_28 else path68_4))) else (if k < 134 then (if k < 120 then (if k < 118 then path68_4 else path68_29) else (if k < 124 then path68_30 else (if k < 128 then path68_31 else path68_32))) else (if k < 138 then (if k < 136 then path68_33 else path68_4) else (if k < 140 then path68_34 else path68_4))))) else (if j < 112 then path68_4 else (if j < 114 then path68_4 else (if k < 87 then path68_4 else (if k < 120 then path68_35 else path68_4))))) else (if j < 118 then (if j < 116 then (if k < 140 then path68_36 else path68_4) else (if j < 117 then (if k < 120 then path68_4 else (if k < 124 then path68_37 else (if k < 134 then path68_38 else path68_4))) else path68_4)) else (if j < 119 then (if k < 118 then (if k < 110 then (if k < 76 then path68_39 else path68_40) else path68_4) else (if k < 124 then (if k < 120 then path68_4 else path68_41) else (if k < 134 then path68_42 else path68_4))) else (if j < 121 then (if k < 140 then (if k < 138 then path68_4 else path68_43) else path68_4) else (if k < 138 then path68_4 else (if k < 140 then path68_44 else path68_4))))))) else (if j < 138 then (if j < 132 then (if j < 128 then (if j < 125 then (if k < 87 then path68_4 else (if k < 120 then path68_45 else path68_4)) else (if j < 126 then (if k < 138 then (if k < 134 then path68_4 else (if k < 136 then path68_46 else path68_4)) else (if k < 140 then path68_47 else path68_4)) else (if k < 76 then path68_4 else (if k < 87 then path68_4 else (if k < 120 then path68_48 else path68_4))))) else (if j < 129 then (if k < 110 then (if k < 72 then (if k < 66 then path68_4 else (if k < 68 then path68_4 else path68_49)) else (if k < 76 then path68_50 else (if k < 87 then path68_51 else path68_54))) else (if k < 120 then path68_4 else (if k < 124 then path68_52 else (if k < 134 then path68_53 else path68_4)))) else (if j < 130 then (if k < 134 then (if k < 128 then path68_4 else (if k < 132 then path68_55 else path68_4)) else (if k < 140 then (if k < 136 then path68_56 else path68_4) else path68_4)) else (if k < 72 then (if k < 66 then (if k < 62 then path68_57 else path68_4) else (if k < 68 then path68_4 else path68_58)) else (if k < 87 then (if k < 76 then path68_59 else path68_60) else (if k < 110 then path68_61 else path68_4)))))) else (if j < 135 then (if j < 133 then (if k < 120 then (if k < 114 then (if k < 76 then path68_4 else path68_62) else (if k < 118 then path68_63 else path68_64)) else (if k < 128 then (if k < 124 then path68_65 else path68_66) else (if k < 134 then path68_67 else path68_68))) else (if j < 134 then (if k < 134 then (if k < 124 then path68_4 else (if k < 128 then path68_69 else path68_70)) else (if k < 138 then (if k < 136 then path68_71 else path68_4) else (if k < 140 then path68_72 else path68_4))) else (if k < 114 then (if k < 72 then (if k < 68 then path68_4 else path68_73) else (if k < 76 then path68_74 else (if k < 110 then path68_75 else path68_76))) else (if k < 124 then (if k < 118 then path68_77 else (if k < 120 then path68_78 else path68_79)) else (if k < 128 then path68_80 else (if k < 134 then path68_81 else path68_82)))))) else (if j < 136 then (if k < 128 then (if k < 120 then path68_4 else (if k < 122 then path68_83 else (if k < 124 then path68_4 else path68_84))) else (if k < 136 then (if k < 132 then path68_85 else (if k < 134 then path68_4 else path68_86)) else (if k < 140 then (if k < 138 then path68_4 else path68_87) else path68_4))) else (if j < 137 then (if k < 124 then (if k < 114 then (if k < 76 then (if k < 72 then path68_4 else path68_88) else (if k < 110 then path68_89 else path68_4)) else (if k < 118 then (if k < 116 then path68_90 else path68_4) else (if k < 120 then path68_91 else path68_92))) else (if k < 136 then (if k < 132 then (if k < 128 then path68_93 else path68_94) else (if k < 134 then path68_4 else path68_95)) else (if k < 140 then (if k < 138 then path68_4 else path68_96) else path68_4))) else (if k < 122 then (if k < 78 then (if k < 74 then path68_4 else (if k < 76 then path68_4 else path68_97)) else (if k < 118 then path68_4 else (if k < 120 then path68_98 else path68_99))) else (if k < 134 then (if k < 128 then (if k < 124 then path68_4 else path68_100) else (if k < 132 then path68_101 else path68_4)) else (if k < 138 then (if k < 136 then path68_102 else path68_4) else (if k < 140 then path68_103 else path68_4)))))))) else (if j < 144 then (if j < 141 then (if j < 139 then (if k < 114 then (if k < 72 then (if k < 66 then (if k < 52 then path68_4 else path68_104) else (if k < 68 then path68_105 else path68_106)) else (if k < 110 then (if k < 76 then path68_107 else path68_108) else (if k < 112 then path68_109 else path68_4))) else (if k < 124 then (if k < 118 then (if k < 116 then path68_110 else path68_4) else (if k < 120 then path68_111 else path68_112)) else (if k < 134 then (if k < 132 then path68_113 else path68_4) else (if k < 136 then path68_114 else path68_4)))) else (if j < 140 then (if k < 78 then (if k < 70 then (if k < 54 then path68_4 else (if k < 68 then path68_4 else path68_115)) else (if k < 74 then (if k < 72 then path68_4 else path68_116) else (if k < 76 then path68_4 else path68_117))) else (if k < 124 then (if k < 118 then (if k < 114 then path68_4 else path68_118) else (if k < 120 then path68_119 else path68_120)) else (if k < 134 then (if k < 132 then path68_121 else path68_4) else (if k < 136 then path68_122 else path68_4)))) else (if k < 110 then (if k < 70 then (if k < 54 then (if k < 52 then path68_4 else path68_17) else (if k < 68 then path68_4 else path68_123)) else (if k < 74 then (if k < 72 then path68_4 else path68_124) else (if k < 76 then path68_4 else (if k < 78 then path68_125 else path68_4)))) else (if k < 124 then (if k < 116 then (if k < 114 then path68_126 else path68_127) else (if k < 118 then path68_4 else (if k < 120 then path68_128 else path68_129))) else (if k < 132 then (if k < 128 then path68_130 else path68_131) else (if k < 134 then path68_4 else (if k < 136 then path68_132 else path68_4))))))) else (if j < 142 then (if k < 110 then (if k < 70 then (if k < 54 then (if k < 52 then path68_4 else path68_17) else (if k < 68 then path68_4 else path68_133)) else (if k < 74 then (if k < 72 then path68_4 else path68_134) else (if k < 76 then path68_4 else (if k < 78 then path68_135 else path68_4)))) else (if k < 124 then (if k < 116 then (if k < 114 then path68_136 else path68_137) else (if k < 118 then path68_4 else (if k < 120 then path68_138 else path68_139))) else (if k < 132 then (if k < 128 then path68_140 else path68_141) else (if k < 134 then path68_4 else (if k < 136 then path68_142 else path68_4))))) else (if j < 143 then (if k < 72 then (if k < 62 then (if k < 49 then path68_143 else (if k < 52 then path68_17 else path68_144)) else (if k < 66 then path68_145 else (if k < 68 then path68_146 else path68_147))) else (if k < 110 then (if k < 76 then path68_148 else (if k < 87 then path68_149 else path68_154)) else (if k < 118 then (if k < 114 then path68_150 else path68_151) else (if k < 120 then path68_152 else path68_153)))) else (if k < 72 then (if k < 52 then (if k < 49 then path68_17 else path68_164) else (if k < 66 then path68_155 else (if k < 68 then path68_156 else path68_157))) else (if k < 114 then (if k < 76 then path68_158 else (if k < 110 then path68_159 else path68_160)) else (if k < 118 then path68_161 else (if k < 120 then path68_162 else path68_163))))))) else (if j < 147 then (if j < 145 then (if k < 76 then (if k < 66 then (if k < 52 then path68_17 else (if k < 62 then path68_165 else path68_166)) else (if k < 68 then path68_167 else (if k < 72 then path68_168 else path68_169))) else (if k < 114 then (if k < 87 then path68_170 else (if k < 110 then path68_176 else path68_171)) else (if k < 120 then (if k < 118 then path68_172 else path68_173) else (if k < 124 then path68_174 else path68_175)))) else (if j < 146 then (if k < 116 then (if k < 72 then path68_4 else (if k < 76 then (if k < 74 then path68_17 else path68_4) else (if k < 78 then path68_177 else path68_4))) else (if k < 124 then (if k < 118 then path68_4 else (if k < 120 then path68_178 else path68_179)) else (if k < 134 then (if k < 132 then path68_180 else path68_4) else (if k < 136 then path68_181 else path68_4)))) else path68_17)) else (if j < 148 then path68_4 else (if j < 149 then (if k < 68 then (if k < 58 then (if k < 49 then path68_182 else (if k < 52 then path68_17 else path68_183)) else path68_17) else (if k < 87 then (if k < 72 then path68_184 else (if k < 76 then path68_185 else path68_186)) else (if k < 110 then path68_187 else path68_17))) else (if k < 76 then (if k < 68 then path68_17 else (if k < 72 then path68_188 else path68_189)) else (if k < 114 then (if k < 110 then path68_190 else path68_17) else (if k < 120 then path68_17 else path68_191)))))))))
-theorem row68 : Row 68 := row_sound (s:=script68) (by decide +kernel)
+private def Chunk (k i : ℕ) : Prop :=
+  testRange (fun j => decide (sheet.count ≤ j) || pairOK 68 j (script68 j)) k i = true
+
+private theorem chunkJoin {k i : ℕ} (a : Chunk k i) (b : Chunk k (i + 2 ^ k)) :
+    Chunk (k + 1) i := by
+  rw [Chunk, testRange, Bool.and_eq_true]
+  exact ⟨a, b⟩
+
+private theorem chunkTail {k i : ℕ} (h : sheet.count ≤ i) : Chunk k i := by
+  rw [Chunk]
+  induction k generalizing i with
+  | zero =>
+    rw [testRange, Bool.or_eq_true, decide_eq_true_eq]
+    exact Or.inl h
+  | succ k ih =>
+    rw [testRange, Bool.and_eq_true]
+    exact ⟨ih h, ih (Nat.le_trans h (Nat.le_add_right i (2 ^ k)))⟩
+
+private theorem pairChunk_0 : Chunk 2 0 := by unfold Chunk; decide +kernel
+private theorem pairChunk_4 : Chunk 2 4 := by unfold Chunk; decide +kernel
+private theorem pairChunk_8 : Chunk 2 8 := by unfold Chunk; decide +kernel
+private theorem pairChunk_12 : Chunk 2 12 := by unfold Chunk; decide +kernel
+private theorem pairChunk_16 : Chunk 2 16 := by unfold Chunk; decide +kernel
+private theorem pairChunk_20 : Chunk 2 20 := by unfold Chunk; decide +kernel
+private theorem pairChunk_24 : Chunk 2 24 := by unfold Chunk; decide +kernel
+private theorem pairChunk_28 : Chunk 2 28 := by unfold Chunk; decide +kernel
+private theorem pairChunk_32 : Chunk 2 32 := by unfold Chunk; decide +kernel
+private theorem pairChunk_36 : Chunk 2 36 := by unfold Chunk; decide +kernel
+private theorem pairChunk_40 : Chunk 2 40 := by unfold Chunk; decide +kernel
+private theorem pairChunk_44 : Chunk 2 44 := by unfold Chunk; decide +kernel
+private theorem pairChunk_48 : Chunk 2 48 := by unfold Chunk; decide +kernel
+private theorem pairChunk_52 : Chunk 2 52 := by unfold Chunk; decide +kernel
+private theorem pairChunk_56 : Chunk 2 56 := by unfold Chunk; decide +kernel
+private theorem pairChunk_60 : Chunk 2 60 := by unfold Chunk; decide +kernel
+private theorem pairChunk_64 : Chunk 2 64 := by unfold Chunk; decide +kernel
+private theorem pairChunk_68 : Chunk 2 68 := by unfold Chunk; decide +kernel
+private theorem pairChunk_72 : Chunk 2 72 := by unfold Chunk; decide +kernel
+private theorem pairChunk_76 : Chunk 2 76 := by unfold Chunk; decide +kernel
+private theorem pairChunk_80 : Chunk 2 80 := by unfold Chunk; decide +kernel
+private theorem pairChunk_84 : Chunk 2 84 := by unfold Chunk; decide +kernel
+private theorem pairChunk_88 : Chunk 2 88 := by unfold Chunk; decide +kernel
+private theorem pairChunk_92 : Chunk 2 92 := by unfold Chunk; decide +kernel
+private theorem pairChunk_96 : Chunk 2 96 := by unfold Chunk; decide +kernel
+private theorem pairChunk_100 : Chunk 2 100 := by unfold Chunk; decide +kernel
+private theorem pairChunk_104 : Chunk 2 104 := by unfold Chunk; decide +kernel
+private theorem pairChunk_108 : Chunk 2 108 := by unfold Chunk; decide +kernel
+private theorem pairChunk_112 : Chunk 2 112 := by unfold Chunk; decide +kernel
+private theorem pairChunk_116 : Chunk 2 116 := by unfold Chunk; decide +kernel
+private theorem pairChunk_120 : Chunk 2 120 := by unfold Chunk; decide +kernel
+private theorem pairChunk_124 : Chunk 2 124 := by unfold Chunk; decide +kernel
+private theorem pairChunk_128 : Chunk 2 128 := by unfold Chunk; decide +kernel
+private theorem pairChunk_132 : Chunk 2 132 := by unfold Chunk; decide +kernel
+private theorem pairChunk_136 : Chunk 2 136 := by unfold Chunk; decide +kernel
+private theorem pairChunk_140 : Chunk 2 140 := by unfold Chunk; decide +kernel
+private theorem pairChunk_144 : Chunk 2 144 := by unfold Chunk; decide +kernel
+private theorem pairChunk_148 : Chunk 2 148 := by unfold Chunk; decide +kernel
+
+private theorem row68_signed : signed (sheet.label 68).w = true := by decide +kernel
+
+private theorem row68_pairs : each sheet.count (fun j => pairOK 68 j (script68 j)) = true := by
+  change Chunk 8 0
+  exact (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin pairChunk_0 pairChunk_4) (chunkJoin pairChunk_8 pairChunk_12)) (chunkJoin (chunkJoin pairChunk_16 pairChunk_20) (chunkJoin pairChunk_24 pairChunk_28))) (chunkJoin (chunkJoin (chunkJoin pairChunk_32 pairChunk_36) (chunkJoin pairChunk_40 pairChunk_44)) (chunkJoin (chunkJoin pairChunk_48 pairChunk_52) (chunkJoin pairChunk_56 pairChunk_60)))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin pairChunk_64 pairChunk_68) (chunkJoin pairChunk_72 pairChunk_76)) (chunkJoin (chunkJoin pairChunk_80 pairChunk_84) (chunkJoin pairChunk_88 pairChunk_92))) (chunkJoin (chunkJoin (chunkJoin pairChunk_96 pairChunk_100) (chunkJoin pairChunk_104 pairChunk_108)) (chunkJoin (chunkJoin pairChunk_112 pairChunk_116) (chunkJoin pairChunk_120 pairChunk_124))))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin pairChunk_128 pairChunk_132) (chunkJoin pairChunk_136 pairChunk_140)) (chunkJoin (chunkJoin pairChunk_144 pairChunk_148) (chunkTail (by decide : sheet.count ≤ 152)))) (chunkTail (by decide : sheet.count ≤ 160))) (chunkTail (by decide : sheet.count ≤ 192))))
+
+private theorem row68_ok : rowOK 68 script68 = true := by
+  rw [rowOK, Bool.and_eq_true]
+  exact ⟨row68_signed, row68_pairs⟩
+
+theorem row68 : Row 68 := row_sound (s:=script68) row68_ok
 
 end ElevenPilot.Short

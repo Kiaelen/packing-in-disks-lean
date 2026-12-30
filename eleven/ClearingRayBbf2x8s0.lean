@@ -1,6 +1,8 @@
 module
 public import ClearingBeam
+public import ClearingColdRoad
 @[expose] public section
+set_option Elab.async false
 namespace ElevenPilot.Clearing.Strips
 open Arm
 noncomputable section
@@ -174,8 +176,18 @@ def bbf2x8s0_final : List Return := [⟨![⟨0,94000000,-153952893000000,2280300
   ⟨0,0,0,0⟩,
   ⟨0,0,0,0⟩],[776435073027,5777164927010]⟩]
 
+private theorem bbf2x8s0_initial : ColdRoad.warm bbf2x8s0_road bbf2x8s0_domain 4 5 6 0 38336=true := by decide +kernel
+private theorem bbf2x8s0_slice0 : ColdRoad.slice bbf2x8s0_road 0 2=true := by decide +kernel
+private theorem bbf2x8s0_slice2 : ColdRoad.slice bbf2x8s0_road 2 2=true := by decide +kernel
+private theorem bbf2x8s0_slice4 : ColdRoad.slice bbf2x8s0_road 4 2=true := by decide +kernel
+private theorem bbf2x8s0_slice6 : ColdRoad.slice bbf2x8s0_road 6 1=true := by decide +kernel
+private theorem bbf2x8s0_middle : ColdRoad.slice bbf2x8s0_road 0 7=true := (ColdRoad.combine bbf2x8s0_slice0 (ColdRoad.combine bbf2x8s0_slice2 (ColdRoad.combine bbf2x8s0_slice4 bbf2x8s0_slice6)))
+private theorem bbf2x8s0_last : across (fun a => closeBeam atlas a bbf2x8s0_road.last) bbf2x8s0_road.two bbf2x8s0_final=true := by decide +kernel
+
 theorem bbf2x8s0_checked :
-    rightBeam atlas bbf2x8s0_domain bbf2x8s0_road bbf2x8s0_final=true := by decide +kernel
+    rightBeam atlas bbf2x8s0_domain bbf2x8s0_road bbf2x8s0_final=true := by
+  rw [rightBeam,Bool.and_eq_true]
+  exact ⟨ColdRoad.enter bbf2x8s0_initial bbf2x8s0_middle rfl,bbf2x8s0_last⟩
 
 theorem bbf2x8s0_holds {F : Sites} (h : Source F) (v : Located bbf2x8s0_domain F) :
     bbf2x8s0.Holds F :=

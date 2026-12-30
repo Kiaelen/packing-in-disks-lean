@@ -4,6 +4,7 @@ public import P1123State20
 public import X1123Tiles
 
 @[expose] public section
+set_option Elab.async false
 
 namespace ElevenPilot.Path.C1123
 set_option maxHeartbeats 80000000

@@ -2,6 +2,7 @@ module
 public import ClearingHighArm
 public import ClearingFocus
 @[expose] public section
+set_option Elab.async false
 
 /-! ## Last road augmented by the large-height short-sector price -/
 namespace ElevenPilot.Clearing.Arm

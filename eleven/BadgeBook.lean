@@ -5,6 +5,7 @@ namespace ElevenPilot.Badge
 open Mesh Front233 P256 GapPrice
 set_option maxHeartbeats 1500000000
 set_option maxRecDepth 16384
+set_option Elab.async false
 def additional0 : Label := ⟨⟨34299,-35000,35000,-34000⟩,⟨-1440,
   0x236e6446e6fc8de2111beba23824e470e2c8e2f291c8362394fc4733008e77c91d12923a6a84755d88ebc991d9a823b76e4777048efe211e1c323c7764796bc8f3ce91e98623d6d847b52c8f79411f0ff23e5a647d2888fb3691f83523f3f447eee88febc11ff312401d0480a6c902269205fa240f4a48253490579920c95241c6c483f4c908b79213082429404858d090be31219572435cc4871c890efc921f7c244200488a0891201922583244e0248a200914fe122b772459e248b9a8917f192315b2465a248d11c91add92372f24714648e85491dc3923cf6247cce48ff58920a29242b224883e49162c9237c12485f249386492ca092648124df7249ec04943289291a1253a024aa1a495af892c4e125a7a24b8aa4978c0930051261e324c77449964c933b412693f24d62649b3a09375d92708e24e4c049d0c893b019277d424f34849edcc93ea1927f132501c24a0ab89423e92864b2510304a2794945d9128d7f251e964a4460949721294b2252cfa4a611c94d09929bde253b544a7dd4950a092a30d2549b24a9a709542112a9e92557224ab4dc9576f92b0872564604acf5c95abf12b72625719e4ae9dc95e1092bdca257e5e4b016c960c292c2ac2587a84b13ec9631192c74a2590e24b26f49657492cc14259a7e4b3a6c967e492d14925a5964b518096ade92d72725b17e4b695c96df612dd8325bd904b8150970f512e38125ca2e4b9ac89742512e9e325d6e44bb3a49773312f00125e3404bccfc97a7012f68125f0464be71c97db592fd1325fdb44c02989812e930436260c204c1fc8984ea930bbd261b664c3fd4989059313ff262bea4c607498d37931c75263cfe4c83d899191132539264fa44ca7f49962c932e9726614c4ccba499a7f93375026731e4cef3499f201340642685c64d15a49a3db134a342699a04d3dd49a9109354cc26af004d69109ae9213600a26c5e84d97a09b478936c5526def04dcb949bb26137a0026fb404e05949c2b19389a0271c4a4e4a9c9cbd9939ce1223fce4487a4891f29125c9224f4c44a5f4895a7912d1b225dae44c204899101133b9226aa044db8489c389139fd22770844f48c89f5411405d2283be450e408a2881146ba2290964527188a5b1914cdd229d3a4540548a8f191536f22aa08455a348ac001159c722b6dc4573dc8af5d91603a22c3f6458ed88b2911166df22d17645aa508b63d916e5d22e07a45c8608b9f71175c022ef1845e5508bd8c917cd922fd304601488c1049183bd230adc461c708c463918a6e2318264636d08c7a91190ef23250e4650748cad811974023319e4669a08ce10119dd6233f1c4685108d17d91a4b0234cce46a0748d4e991ab84235a6646bb8c8d84991b2412367e046d67c8dba691b8fb23755246f1588df0111bfb02382b8470c208e25491c620238f2c4724348e54011cbf5239ad0473b6c8e82691d1bf23a65e47527c8eb0711d77e23b1d64769608ede291dd3123bd384780188f0b891e2db23c8884796b08f38a11e87b23d3c247ad208f65691ee1323deee47c3608f91d91f39d23e9fe47d97c8fbe011f92023f50047ef788fe9e11fe9b23fff448055c90159920411240adc481b28904129209812415ba4830dc906c9920eed24208e4846849097e121455242b5e485c2490c311219bb24362a4871b490ee3921f202440f048874891195922484244bba489cdc914481229e924568648b274916fb922f5124615648c81c919b11234bc246c2a48ddc491c66123a2924770a48f38c91f20923fa0248202490980921e1124524248d0e491fac924a8124ab524983849360c9277612505524a37e494cac92a4b92569624b142496bdc92e99125f3b24c28e498db4932fe1267b024d3c849b0989373492709d24e56449d4b093b811279e424f75249f960940319282df250ada4a1ed09453a128ce7251f024a489894a851297ad25351a4a75d49503092a351254cd44aa6449566092b0142566dc4adbb495d4292be4125840c4b17d49652692ce8225a7484b640096f3812e3f325d3304bbd9497ab112fb98213a2e4278c884fa690a067214300428a60851d790a4c6214bb6429bc48540290a91821545842acf48562810ad61215ce042be008584710b19e21655442cee085a6290b5d0216db842df9885c7890b9fb21760842f03085e8990be1b217e444300a48609810c2342186724310f8862a190c645218e92432130864a710ca502196a2433148866a990ce53219ea843414c868a890d25121a69e43513486aa610d64821ae8c43610886c9f10da3a21b66c4370c886e9690de2721be444380708708a90e20f21c60c438ff48727a10e5ea21cdc2439f688746b90e9d121d59643b018876ea10ef9e21e2d243ccc887a7d10f6c021f10a43e8cc87e0390fdce21fe564404108816d910413220be0441f2c88471110ac32219444436c4887ca91116d22253244520c88af791175922328a4469a888e15911ddb223e2c44842c89121112401224b34449bd8894711129ee2257e044b4888977511306c22640244ce9089a8a1136ca22704244e77489d94113cfd227c944500948a0c011433a22895e4519688a3fa9149652296644531e88a742914fb122a31c454c2c8aa4f91567c22af344566148ad84115c9122bd14457f4c8b0d311638322c974459a5c8b438916ae822dac645bf808b92f9174df22eec645e7a08be38917eb32300da4608a88c1f39185a4230ec84624908c572118ca7231cd64640c08c8fa9193bc232b08465d3c8cc8c919ae423394e4679bc8d01b11a1ff2347924696548d3b191a93323560846b3588d75591b0822364b646d0d48db0911b7f02373a246eed08decd11bf822382d6470d648e2a391c73923925a472c908e68f91cf1c23a238474c7c8ea9311d73023b27c476d3c8eeb211df7c23c330478ee88f2ef11e80723d46a47b1a08f74f91f0db23e63a47d58c8fbd891fa0423f8ba47faf09009092038f240c044821fc90581920d8e242048484b0490ab512181c2435b44876889103b122359244c9048a51c9162a922f7324654c48d7ac91ca2923cb7248084490fa8923d8124b9a1f05003e26007c7e00f95801f35c03e7f807d2500fa9401f5b003ec6807dad00fb9801f7a803f03807e2300fc7e01f96803f3a007e8d00fd4c01fafc03f6b807eef00fe0c01fc7403f9a007f4a00fec001fdd403fc5007f9f00ff6801ff2403fee807ff1010542020bec041a3008388010786020fe40421600845b0109100212cc0426e008504010a54021538042b9008595010b6c02175c042fb808616010c6a02194c0433880868e010d54021b18043710086fd010e30021cc8043a6008766010f00021e64043d90087ca010fc6021fec0440980882a0110840221640443800888701113c0222d0044650088e10111ee0224340449100893801129c02258c044bc00898e0113460226e0044e60089e10113ec02282c0450f808a3401149002297004538008a85011532022ab404560808ad50115d0022bf004588008b2401167003b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba03b774076ee80eddd01dbba0,
   0x236c8846e3448ddaa11bdcc238072470a748e27b91c748239322472f488e70591d03c23a4cc4752248eb5291d8ba23b59447734c8ef6b91e0d523c59c4793048f35791e89923d4fc47b1788f71d11f01123e3ca47ced08fac011f74723f21847eb308fe4491fe4323fff44806b4901af12050c240d6c48217890502120ba6241a8e483b909084012121924276048551090b6b9218672433ec486e0890e84121e8c24401e48864491189122492244c20489e3891485122a852457fe48b5e0917789230682463bc48cd5091a6412363c246f5e48e48491d49123c02247ae448fb84920279241bd248652491254923009247682491984928c4925cc124cff249cd0493f449289d9252a724a82649571092bd112597f24b6b44974d092f871260e724c57c4992549333592684124d42a49afa4936de126f8e24e2c049ccc893a811276d224f14449e9c493e20127e0f24ffba4a06a8941bc128545250e244a237894555928c77251c864a403c948ed9293a7252ae44a5cf894c85129ad62539444a79b89501d12a2072547a64a965c9539f12a8e525551a4ab0d0956ee92af8525625c4acb5895a3f12b626256f9e4ae5e095d9112bccc257c624afd789604392c1b02585b04b0ffc9629392c64f258eec4b230c964f792cb1a25988c4b36889676812d05125a3a64b4da096a6312d63025af904b658096d7b12dc8d25bba64b7d789707a92e28c25c8464b96f4973ab12e8ef25d4fe4bafd8976b992ef0e25e15a4bc934979f712f58f25ee624be35497d3c92fc2225fbd24bfed4980b6130345260a404c1c0498472930acd2619864c3c189888d93130f262a0c4c5cb898cc0131b86263b204c801c9911993244a264dc84ca438995b5932da9265f704cc7e899a089336622671424ceb8099ea9133f762683ea4d11ec9a3649349462697c64d3a1c9a8999353df26ad244d655c9ae1b135f1d26c40c4d93e89b402136b6726dd164dc7dc9baaf13791326f9644e01dc9c23a9388b2271a6e4e46e49cb62939bf3223df24483ec8917b9124db224d7044a23c89530912c2d225bd444be4c898991132cc2268c444d7d089bc191390f22752e44f0d489edd913f6f2281e4450a888a2111145cd228eba4523648a53a914bef229b5e453c9c8a87b11528122a82c45567c8ab889158d922b5004570248aee6115f4c22c218458b1c8b2199165f022cf9845a6948b5c6116d6e22de9a45c4a08b97f9174d022ed3845e1908bd14117be922fb4e45fd848c08c1182cc2308fa4618a88c3ea91897c2316424633088c730118ffc232328464ca88ca5e91964d232fb64665d08cd95919ce2233d3246813c8d10291a3bb234ae2469c9c8d46e11aa8d23587846b7b08d7cd91b1492365f046d2988db2a11b80223735e46ed708de8411beb52380c24708308e1d691c524238d3447203c8e4c191caf72398d44737708e7a711d0bf23a45e474e7c8ea8691d67c23afd24765588ed6111dc2d23bb30477c088f03611e1d523c67c4792948f30691e77323d1b247a8fc8f5d211ed0823dcd847bf3c8f89911f29523e7ee47d5608fb5c91f81a23f2f447eb648fe1c11fd9723fdec480150900d892030f2408d8481724903929208812413ba482ce09064a120def241e92484290908ff12135924296648583490bb31218c0243434486dcc90e66921e26243efe4883649111912238c2449ca4898fc913cc9228f224549848ae9891680922e5b245f6c48c444919369233c7246a4248d9f091bec12393524752448efc091ea7123ead24801c4905b892168124432248b2a491be49242f1249c4249656493248926fd924f6424a19e4948e8929d39255a624af6249682092e21125e4b24c0b04989f8932869266c124d1ea49acdc936bd126fae24e38849d0f493b0a1278f624f57649f5a493fba9281f12508fe4a1b1c944c3128bf9251d264a44e094a0e9296bf2533404a721c94fb992a264254af84aa290955e992af272565004ad7fc95ccc12bd532582324b141c964af92cd9525a56c4b604896ec112e30525d1544bb9dc97a3a12faaa21385242751084f2f909f792141244286a88516090a3d82149dc42980c8538b90a82b21527c42a940855b110ac73215b0642ba48857d090b0b021637a42cb28859eb90b4e3216bdc42dbe485c0190b90d21742c42ec7885e1310bd2d217c6842fcec8602090c146218496430d408622a10c557218cb4431d748642f90c9612194c4432d8c8663210cd64219cc8433d8c8683110d16121a4be434d7486a2d90d55821acaa435d4486c2690d94921b48a436d0086e1d90dd3521bc60437ca88701190e11c21c426438c288720090e4f721cbda439b98873f110e8dd21d3ac43ac448766f10eea921e0e643c8f087a0190f5c921ef1c43e4f087d8790fcd621fc6644002c880f111031a2209ec441b44883f41109c822174e4432d48874c91107122233a444e1488a7911165b22308e4465ac88d96111cdb223c2c44802c890a09122ff2249304497d0893ef9128ea2255d844b078896f2912f662261f644ca7489a069135c2226e3244e35089d0f913bf2227a7e44fc708a03b91423222874e45154c8a37711485f229458452dd48a6c0914ead22a1144548208a9ce91557a22ad304562108ad04115b9122bb14457b508b05391628522c7784596688b3b99169ec22d8ce45bb908b8b19173e422ecd045e3b88bdbb917db922fee84604c48c1771184ac230cd84620b08c4f6918bb0231ae8463ce48c87f9192c623291e4659648cc121199ef2337664675e88cfa111a10b2345ac4692888d33811a84023542246af908d6dc91af902362d246cd0c8da9011b6ff2371c046eb0c8de5491be912380f64709a08e22b91c64923907a4728d48e61791ce2c23a05a4748c08ea1b91d64123b09e4769808ee3a91de8d23c154478b2c8f27811e71923d28e47ade48f6d891efed23e45e47d1d88fb6191f91623f6de47f7389001a1202a1240a2a481e449050a920ca1241e6c48475090a3e12172f2433d84872d090fc492226b244ab648a164915b3922e8624637048d3f491c2b923bc9247ea8490bf092361124aac,
@@ -373,7 +374,119 @@ def additional90 : Label := ⟨⟨65000,42500,65701,45000⟩,⟨1052,
 def extra (i : ℕ) : Label := (if i < 45 then (if i < 22 then (if i < 11 then (if i < 5 then (if i < 2 then (if i < 1 then additional0 else additional1) else (if i < 3 then additional2 else (if i < 4 then additional3 else additional4))) else (if i < 8 then (if i < 6 then additional5 else (if i < 7 then additional6 else additional7)) else (if i < 9 then additional8 else (if i < 10 then additional9 else additional10)))) else (if i < 16 then (if i < 13 then (if i < 12 then additional11 else additional12) else (if i < 14 then additional13 else (if i < 15 then additional14 else additional15))) else (if i < 19 then (if i < 17 then additional16 else (if i < 18 then additional17 else additional18)) else (if i < 20 then additional19 else (if i < 21 then additional20 else additional21))))) else (if i < 33 then (if i < 27 then (if i < 24 then (if i < 23 then additional22 else additional23) else (if i < 25 then additional24 else (if i < 26 then additional25 else additional26))) else (if i < 30 then (if i < 28 then additional27 else (if i < 29 then additional28 else additional29)) else (if i < 31 then additional30 else (if i < 32 then additional31 else additional32)))) else (if i < 39 then (if i < 36 then (if i < 34 then additional33 else (if i < 35 then additional34 else additional35)) else (if i < 37 then additional36 else (if i < 38 then additional37 else additional38))) else (if i < 42 then (if i < 40 then additional39 else (if i < 41 then additional40 else additional41)) else (if i < 43 then additional42 else (if i < 44 then additional43 else additional44)))))) else (if i < 68 then (if i < 56 then (if i < 50 then (if i < 47 then (if i < 46 then additional45 else additional46) else (if i < 48 then additional47 else (if i < 49 then additional48 else additional49))) else (if i < 53 then (if i < 51 then additional50 else (if i < 52 then additional51 else additional52)) else (if i < 54 then additional53 else (if i < 55 then additional54 else additional55)))) else (if i < 62 then (if i < 59 then (if i < 57 then additional56 else (if i < 58 then additional57 else additional58)) else (if i < 60 then additional59 else (if i < 61 then additional60 else additional61))) else (if i < 65 then (if i < 63 then additional62 else (if i < 64 then additional63 else additional64)) else (if i < 66 then additional65 else (if i < 67 then additional66 else additional67))))) else (if i < 79 then (if i < 73 then (if i < 70 then (if i < 69 then additional68 else additional69) else (if i < 71 then additional70 else (if i < 72 then additional71 else additional72))) else (if i < 76 then (if i < 74 then additional73 else (if i < 75 then additional74 else additional75)) else (if i < 77 then additional76 else (if i < 78 then additional77 else additional78)))) else (if i < 85 then (if i < 82 then (if i < 80 then additional79 else (if i < 81 then additional80 else additional81)) else (if i < 83 then additional82 else (if i < 84 then additional83 else additional84))) else (if i < 88 then (if i < 86 then additional85 else (if i < 87 then additional86 else additional87)) else (if i < 89 then additional88 else (if i < 90 then additional89 else additional90)))))))
 def count : ℕ := 91
 def certified (l : Label) : Bool := bake table rebate angles 3 l.w l.p
-theorem extra_ok : each count (fun i => certified (extra i)) = true := by decide +kernel
+private def Chunk (k i : ℕ) : Prop :=
+  testRange (fun j => decide (count ≤ j) || certified (extra j)) k i = true
+
+private theorem chunkJoin {k i : ℕ} (a : Chunk k i) (b : Chunk k (i + 2 ^ k)) :
+    Chunk (k + 1) i := by
+  rw [Chunk, testRange, Bool.and_eq_true]
+  exact ⟨a, b⟩
+
+private theorem chunkTail {k i : ℕ} (h : count ≤ i) : Chunk k i := by
+  rw [Chunk]
+  induction k generalizing i with
+  | zero =>
+    rw [testRange, Bool.or_eq_true, decide_eq_true_eq]
+    exact Or.inl h
+  | succ k ih =>
+    rw [testRange, Bool.and_eq_true]
+    exact ⟨ih h, ih (Nat.le_trans h (Nat.le_add_right i (2 ^ k)))⟩
+
+private theorem extraChunk_0 : Chunk 0 0 := by unfold Chunk; decide +kernel
+private theorem extraChunk_1 : Chunk 0 1 := by unfold Chunk; decide +kernel
+private theorem extraChunk_2 : Chunk 0 2 := by unfold Chunk; decide +kernel
+private theorem extraChunk_3 : Chunk 0 3 := by unfold Chunk; decide +kernel
+private theorem extraChunk_4 : Chunk 0 4 := by unfold Chunk; decide +kernel
+private theorem extraChunk_5 : Chunk 0 5 := by unfold Chunk; decide +kernel
+private theorem extraChunk_6 : Chunk 0 6 := by unfold Chunk; decide +kernel
+private theorem extraChunk_7 : Chunk 0 7 := by unfold Chunk; decide +kernel
+private theorem extraChunk_8 : Chunk 0 8 := by unfold Chunk; decide +kernel
+private theorem extraChunk_9 : Chunk 0 9 := by unfold Chunk; decide +kernel
+private theorem extraChunk_10 : Chunk 0 10 := by unfold Chunk; decide +kernel
+private theorem extraChunk_11 : Chunk 0 11 := by unfold Chunk; decide +kernel
+private theorem extraChunk_12 : Chunk 0 12 := by unfold Chunk; decide +kernel
+private theorem extraChunk_13 : Chunk 0 13 := by unfold Chunk; decide +kernel
+private theorem extraChunk_14 : Chunk 0 14 := by unfold Chunk; decide +kernel
+private theorem extraChunk_15 : Chunk 0 15 := by unfold Chunk; decide +kernel
+private theorem extraChunk_16 : Chunk 0 16 := by unfold Chunk; decide +kernel
+private theorem extraChunk_17 : Chunk 0 17 := by unfold Chunk; decide +kernel
+private theorem extraChunk_18 : Chunk 0 18 := by unfold Chunk; decide +kernel
+private theorem extraChunk_19 : Chunk 0 19 := by unfold Chunk; decide +kernel
+private theorem extraChunk_20 : Chunk 0 20 := by unfold Chunk; decide +kernel
+private theorem extraChunk_21 : Chunk 0 21 := by unfold Chunk; decide +kernel
+private theorem extraChunk_22 : Chunk 0 22 := by unfold Chunk; decide +kernel
+private theorem extraChunk_23 : Chunk 0 23 := by unfold Chunk; decide +kernel
+private theorem extraChunk_24 : Chunk 0 24 := by unfold Chunk; decide +kernel
+private theorem extraChunk_25 : Chunk 0 25 := by unfold Chunk; decide +kernel
+private theorem extraChunk_26 : Chunk 0 26 := by unfold Chunk; decide +kernel
+private theorem extraChunk_27 : Chunk 0 27 := by unfold Chunk; decide +kernel
+private theorem extraChunk_28 : Chunk 0 28 := by unfold Chunk; decide +kernel
+private theorem extraChunk_29 : Chunk 0 29 := by unfold Chunk; decide +kernel
+private theorem extraChunk_30 : Chunk 0 30 := by unfold Chunk; decide +kernel
+private theorem extraChunk_31 : Chunk 0 31 := by unfold Chunk; decide +kernel
+private theorem extraChunk_32 : Chunk 0 32 := by unfold Chunk; decide +kernel
+private theorem extraChunk_33 : Chunk 0 33 := by unfold Chunk; decide +kernel
+private theorem extraChunk_34 : Chunk 0 34 := by unfold Chunk; decide +kernel
+private theorem extraChunk_35 : Chunk 0 35 := by unfold Chunk; decide +kernel
+private theorem extraChunk_36 : Chunk 0 36 := by unfold Chunk; decide +kernel
+private theorem extraChunk_37 : Chunk 0 37 := by unfold Chunk; decide +kernel
+private theorem extraChunk_38 : Chunk 0 38 := by unfold Chunk; decide +kernel
+private theorem extraChunk_39 : Chunk 0 39 := by unfold Chunk; decide +kernel
+private theorem extraChunk_40 : Chunk 0 40 := by unfold Chunk; decide +kernel
+private theorem extraChunk_41 : Chunk 0 41 := by unfold Chunk; decide +kernel
+private theorem extraChunk_42 : Chunk 0 42 := by unfold Chunk; decide +kernel
+private theorem extraChunk_43 : Chunk 0 43 := by unfold Chunk; decide +kernel
+private theorem extraChunk_44 : Chunk 0 44 := by unfold Chunk; decide +kernel
+private theorem extraChunk_45 : Chunk 0 45 := by unfold Chunk; decide +kernel
+private theorem extraChunk_46 : Chunk 0 46 := by unfold Chunk; decide +kernel
+private theorem extraChunk_47 : Chunk 0 47 := by unfold Chunk; decide +kernel
+private theorem extraChunk_48 : Chunk 0 48 := by unfold Chunk; decide +kernel
+private theorem extraChunk_49 : Chunk 0 49 := by unfold Chunk; decide +kernel
+private theorem extraChunk_50 : Chunk 0 50 := by unfold Chunk; decide +kernel
+private theorem extraChunk_51 : Chunk 0 51 := by unfold Chunk; decide +kernel
+private theorem extraChunk_52 : Chunk 0 52 := by unfold Chunk; decide +kernel
+private theorem extraChunk_53 : Chunk 0 53 := by unfold Chunk; decide +kernel
+private theorem extraChunk_54 : Chunk 0 54 := by unfold Chunk; decide +kernel
+private theorem extraChunk_55 : Chunk 0 55 := by unfold Chunk; decide +kernel
+private theorem extraChunk_56 : Chunk 0 56 := by unfold Chunk; decide +kernel
+private theorem extraChunk_57 : Chunk 0 57 := by unfold Chunk; decide +kernel
+private theorem extraChunk_58 : Chunk 0 58 := by unfold Chunk; decide +kernel
+private theorem extraChunk_59 : Chunk 0 59 := by unfold Chunk; decide +kernel
+private theorem extraChunk_60 : Chunk 0 60 := by unfold Chunk; decide +kernel
+private theorem extraChunk_61 : Chunk 0 61 := by unfold Chunk; decide +kernel
+private theorem extraChunk_62 : Chunk 0 62 := by unfold Chunk; decide +kernel
+private theorem extraChunk_63 : Chunk 0 63 := by unfold Chunk; decide +kernel
+private theorem extraChunk_64 : Chunk 0 64 := by unfold Chunk; decide +kernel
+private theorem extraChunk_65 : Chunk 0 65 := by unfold Chunk; decide +kernel
+private theorem extraChunk_66 : Chunk 0 66 := by unfold Chunk; decide +kernel
+private theorem extraChunk_67 : Chunk 0 67 := by unfold Chunk; decide +kernel
+private theorem extraChunk_68 : Chunk 0 68 := by unfold Chunk; decide +kernel
+private theorem extraChunk_69 : Chunk 0 69 := by unfold Chunk; decide +kernel
+private theorem extraChunk_70 : Chunk 0 70 := by unfold Chunk; decide +kernel
+private theorem extraChunk_71 : Chunk 0 71 := by unfold Chunk; decide +kernel
+private theorem extraChunk_72 : Chunk 0 72 := by unfold Chunk; decide +kernel
+private theorem extraChunk_73 : Chunk 0 73 := by unfold Chunk; decide +kernel
+private theorem extraChunk_74 : Chunk 0 74 := by unfold Chunk; decide +kernel
+private theorem extraChunk_75 : Chunk 0 75 := by unfold Chunk; decide +kernel
+private theorem extraChunk_76 : Chunk 0 76 := by unfold Chunk; decide +kernel
+private theorem extraChunk_77 : Chunk 0 77 := by unfold Chunk; decide +kernel
+private theorem extraChunk_78 : Chunk 0 78 := by unfold Chunk; decide +kernel
+private theorem extraChunk_79 : Chunk 0 79 := by unfold Chunk; decide +kernel
+private theorem extraChunk_80 : Chunk 0 80 := by unfold Chunk; decide +kernel
+private theorem extraChunk_81 : Chunk 0 81 := by unfold Chunk; decide +kernel
+private theorem extraChunk_82 : Chunk 0 82 := by unfold Chunk; decide +kernel
+private theorem extraChunk_83 : Chunk 0 83 := by unfold Chunk; decide +kernel
+private theorem extraChunk_84 : Chunk 0 84 := by unfold Chunk; decide +kernel
+private theorem extraChunk_85 : Chunk 0 85 := by unfold Chunk; decide +kernel
+private theorem extraChunk_86 : Chunk 0 86 := by unfold Chunk; decide +kernel
+private theorem extraChunk_87 : Chunk 0 87 := by unfold Chunk; decide +kernel
+private theorem extraChunk_88 : Chunk 0 88 := by unfold Chunk; decide +kernel
+private theorem extraChunk_89 : Chunk 0 89 := by unfold Chunk; decide +kernel
+private theorem extraChunk_90 : Chunk 0 90 := by unfold Chunk; decide +kernel
+
+theorem extra_ok : each count (fun i => certified (extra i)) = true := by
+  change Chunk 7 0
+  exact (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin extraChunk_0 extraChunk_1) (chunkJoin extraChunk_2 extraChunk_3)) (chunkJoin (chunkJoin extraChunk_4 extraChunk_5) (chunkJoin extraChunk_6 extraChunk_7))) (chunkJoin (chunkJoin (chunkJoin extraChunk_8 extraChunk_9) (chunkJoin extraChunk_10 extraChunk_11)) (chunkJoin (chunkJoin extraChunk_12 extraChunk_13) (chunkJoin extraChunk_14 extraChunk_15)))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin extraChunk_16 extraChunk_17) (chunkJoin extraChunk_18 extraChunk_19)) (chunkJoin (chunkJoin extraChunk_20 extraChunk_21) (chunkJoin extraChunk_22 extraChunk_23))) (chunkJoin (chunkJoin (chunkJoin extraChunk_24 extraChunk_25) (chunkJoin extraChunk_26 extraChunk_27)) (chunkJoin (chunkJoin extraChunk_28 extraChunk_29) (chunkJoin extraChunk_30 extraChunk_31))))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin extraChunk_32 extraChunk_33) (chunkJoin extraChunk_34 extraChunk_35)) (chunkJoin (chunkJoin extraChunk_36 extraChunk_37) (chunkJoin extraChunk_38 extraChunk_39))) (chunkJoin (chunkJoin (chunkJoin extraChunk_40 extraChunk_41) (chunkJoin extraChunk_42 extraChunk_43)) (chunkJoin (chunkJoin extraChunk_44 extraChunk_45) (chunkJoin extraChunk_46 extraChunk_47)))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin extraChunk_48 extraChunk_49) (chunkJoin extraChunk_50 extraChunk_51)) (chunkJoin (chunkJoin extraChunk_52 extraChunk_53) (chunkJoin extraChunk_54 extraChunk_55))) (chunkJoin (chunkJoin (chunkJoin extraChunk_56 extraChunk_57) (chunkJoin extraChunk_58 extraChunk_59)) (chunkJoin (chunkJoin extraChunk_60 extraChunk_61) (chunkJoin extraChunk_62 extraChunk_63)))))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin (chunkJoin extraChunk_64 extraChunk_65) (chunkJoin extraChunk_66 extraChunk_67)) (chunkJoin (chunkJoin extraChunk_68 extraChunk_69) (chunkJoin extraChunk_70 extraChunk_71))) (chunkJoin (chunkJoin (chunkJoin extraChunk_72 extraChunk_73) (chunkJoin extraChunk_74 extraChunk_75)) (chunkJoin (chunkJoin extraChunk_76 extraChunk_77) (chunkJoin extraChunk_78 extraChunk_79)))) (chunkJoin (chunkJoin (chunkJoin (chunkJoin extraChunk_80 extraChunk_81) (chunkJoin extraChunk_82 extraChunk_83)) (chunkJoin (chunkJoin extraChunk_84 extraChunk_85) (chunkJoin extraChunk_86 extraChunk_87))) (chunkJoin (chunkJoin (chunkJoin extraChunk_88 extraChunk_89) (chunkJoin extraChunk_90 (chunkTail (by decide : count ≤ 91)))) (chunkTail (by decide : count ≤ 92))))) (chunkTail (by decide : count ≤ 96))))
 
 def book (i : ℕ) : Label :=
   if i < sheet.count then sheet.label i else extra ((i-sheet.count)%count)

@@ -210,8 +210,214 @@ def branches : Tree := (.fork 3 1 (0)
     6553600002050,
     6553600002051]⟩))))
 
+-- Small independent kernel checks on projections of the original tree.
+namespace SubtreeChecks
+set_option Elab.async false
+
+private def firstChild : Tree → Tree
+  | .fork _ _ _ a _ => a
+  | _ => .easy
+
+private def secondChild : Tree → Tree
+  | .fork _ _ _ _ b => b
+  | _ => .easy
+
+private theorem combine (A : Domain) (parent : Tree)
+    (i : Index) (j : ℕ) (m : ℤ) (a b : Tree)
+    (e : parent = Tree.fork i j m a b)
+    (p : a.guarantees list (leftHalf (Cases.flat A) i j m) ClearingLanes.central = true)
+    (q : b.guarantees list (rightHalf (Cases.flat A) i j m) ClearingLanes.central = true) :
+    parent.guarantees list A ClearingLanes.central = true := by
+  rw [e, Tree.guarantees, Bool.and_eq_true]
+  exact ⟨p,q⟩
+
+private def part1 : Tree := firstChild branches
+private def box1 : Domain := leftHalf (Cases.flat start) 3 1 (0)
+
+private def part2 : Tree := firstChild part1
+private def box2 : Domain := leftHalf (Cases.flat box1) 0 0 (570000)
+
+private theorem checked2 : part2.guarantees list box2 ClearingLanes.central = true :=
+  by decide +kernel
+
+private def part3 : Tree := secondChild part1
+private def box3 : Domain := rightHalf (Cases.flat box1) 0 0 (570000)
+
+private def part4 : Tree := firstChild part3
+private def box4 : Domain := leftHalf (Cases.flat box3) 3 1 (-125000)
+
+private theorem checked4 : part4.guarantees list box4 ClearingLanes.central = true :=
+  by decide +kernel
+
+private def part5 : Tree := secondChild part3
+private def box5 : Domain := rightHalf (Cases.flat box3) 3 1 (-125000)
+
+private def part6 : Tree := firstChild part5
+private def box6 : Domain := leftHalf (Cases.flat box5) 7 2 (0)
+
+private def part7 : Tree := firstChild part6
+private def box7 : Domain := leftHalf (Cases.flat box6) 7 0 (499505)
+
+private theorem checked7 : part7.guarantees list box7 ClearingLanes.central = true :=
+  by decide +kernel
+
+private def part8 : Tree := secondChild part6
+private def box8 : Domain := rightHalf (Cases.flat box6) 7 0 (499505)
+
+private def part9 : Tree := firstChild part8
+private def box9 : Domain := leftHalf (Cases.flat box8) 7 2 (-257500)
+
+private def part10 : Tree := firstChild part9
+private def box10 : Domain := leftHalf (Cases.flat box9) 0 0 (610000)
+
+private theorem checked10 : part10.guarantees list box10 ClearingLanes.central = true :=
+  by decide +kernel
+
+private def part11 : Tree := secondChild part9
+private def box11 : Domain := rightHalf (Cases.flat box9) 0 0 (610000)
+
+private def part12 : Tree := firstChild part11
+private def box12 : Domain := leftHalf (Cases.flat box11) 7 0 (580000)
+
+private theorem checked12 : part12.guarantees list box12 ClearingLanes.central = true :=
+  by decide +kernel
+
+private def part13 : Tree := secondChild part11
+private def box13 : Domain := rightHalf (Cases.flat box11) 7 0 (580000)
+
+private theorem checked13 : part13.guarantees list box13 ClearingLanes.central = true :=
+  by decide +kernel
+
+private theorem checked11 : part11.guarantees list box11 ClearingLanes.central = true :=
+  combine box11 part11 7 0 (580000) part12 part13 rfl checked12 checked13
+
+private theorem checked9 : part9.guarantees list box9 ClearingLanes.central = true :=
+  combine box9 part9 0 0 (610000) part10 part11 rfl checked10 checked11
+
+private def part14 : Tree := secondChild part8
+private def box14 : Domain := rightHalf (Cases.flat box8) 7 2 (-257500)
+
+private theorem checked14 : part14.guarantees list box14 ClearingLanes.central = true :=
+  by decide +kernel
+
+private theorem checked8 : part8.guarantees list box8 ClearingLanes.central = true :=
+  combine box8 part8 7 2 (-257500) part9 part14 rfl checked9 checked14
+
+private theorem checked6 : part6.guarantees list box6 ClearingLanes.central = true :=
+  combine box6 part6 7 0 (499505) part7 part8 rfl checked7 checked8
+
+private def part15 : Tree := secondChild part5
+private def box15 : Domain := rightHalf (Cases.flat box5) 7 2 (0)
+
+private theorem checked15 : part15.guarantees list box15 ClearingLanes.central = true :=
+  by decide +kernel
+
+private theorem checked5 : part5.guarantees list box5 ClearingLanes.central = true :=
+  combine box5 part5 7 2 (0) part6 part15 rfl checked6 checked15
+
+private theorem checked3 : part3.guarantees list box3 ClearingLanes.central = true :=
+  combine box3 part3 3 1 (-125000) part4 part5 rfl checked4 checked5
+
+private theorem checked1 : part1.guarantees list box1 ClearingLanes.central = true :=
+  combine box1 part1 0 0 (570000) part2 part3 rfl checked2 checked3
+
+private def part16 : Tree := secondChild branches
+private def box16 : Domain := rightHalf (Cases.flat start) 3 1 (0)
+
+private def part17 : Tree := firstChild part16
+private def box17 : Domain := leftHalf (Cases.flat box16) 0 0 (570000)
+
+private theorem checked17 : part17.guarantees list box17 ClearingLanes.central = true :=
+  by decide +kernel
+
+private def part18 : Tree := secondChild part16
+private def box18 : Domain := rightHalf (Cases.flat box16) 0 0 (570000)
+
+private def part19 : Tree := firstChild part18
+private def box19 : Domain := leftHalf (Cases.flat box18) 3 1 (125000)
+
+private def part20 : Tree := firstChild part19
+private def box20 : Domain := leftHalf (Cases.flat box19) 7 2 (0)
+
+private def part21 : Tree := firstChild part20
+private def box21 : Domain := leftHalf (Cases.flat box20) 7 0 (499505)
+
+private theorem checked21 : part21.guarantees list box21 ClearingLanes.central = true :=
+  by decide +kernel
+
+private def part22 : Tree := secondChild part20
+private def box22 : Domain := rightHalf (Cases.flat box20) 7 0 (499505)
+
+private def part23 : Tree := firstChild part22
+private def box23 : Domain := leftHalf (Cases.flat box22) 7 2 (-257500)
+
+private def part24 : Tree := firstChild part23
+private def box24 : Domain := leftHalf (Cases.flat box23) 7 0 (580000)
+
+private theorem checked24 : part24.guarantees list box24 ClearingLanes.central = true :=
+  by decide +kernel
+
+private def part25 : Tree := secondChild part23
+private def box25 : Domain := rightHalf (Cases.flat box23) 7 0 (580000)
+
+private def part26 : Tree := firstChild part25
+private def box26 : Domain := leftHalf (Cases.flat box25) 0 0 (610000)
+
+private theorem checked26 : part26.guarantees list box26 ClearingLanes.central = true :=
+  by decide +kernel
+
+private def part27 : Tree := secondChild part25
+private def box27 : Domain := rightHalf (Cases.flat box25) 0 0 (610000)
+
+private theorem checked27 : part27.guarantees list box27 ClearingLanes.central = true :=
+  by decide +kernel
+
+private theorem checked25 : part25.guarantees list box25 ClearingLanes.central = true :=
+  combine box25 part25 0 0 (610000) part26 part27 rfl checked26 checked27
+
+private theorem checked23 : part23.guarantees list box23 ClearingLanes.central = true :=
+  combine box23 part23 7 0 (580000) part24 part25 rfl checked24 checked25
+
+private def part28 : Tree := secondChild part22
+private def box28 : Domain := rightHalf (Cases.flat box22) 7 2 (-257500)
+
+private theorem checked28 : part28.guarantees list box28 ClearingLanes.central = true :=
+  by decide +kernel
+
+private theorem checked22 : part22.guarantees list box22 ClearingLanes.central = true :=
+  combine box22 part22 7 2 (-257500) part23 part28 rfl checked23 checked28
+
+private theorem checked20 : part20.guarantees list box20 ClearingLanes.central = true :=
+  combine box20 part20 7 0 (499505) part21 part22 rfl checked21 checked22
+
+private def part29 : Tree := secondChild part19
+private def box29 : Domain := rightHalf (Cases.flat box19) 7 2 (0)
+
+private theorem checked29 : part29.guarantees list box29 ClearingLanes.central = true :=
+  by decide +kernel
+
+private theorem checked19 : part19.guarantees list box19 ClearingLanes.central = true :=
+  combine box19 part19 7 2 (0) part20 part29 rfl checked20 checked29
+
+private def part30 : Tree := secondChild part18
+private def box30 : Domain := rightHalf (Cases.flat box18) 3 1 (125000)
+
+private theorem checked30 : part30.guarantees list box30 ClearingLanes.central = true :=
+  by decide +kernel
+
+private theorem checked18 : part18.guarantees list box18 ClearingLanes.central = true :=
+  combine box18 part18 3 1 (125000) part19 part30 rfl checked19 checked30
+
+private theorem checked16 : part16.guarantees list box16 ClearingLanes.central = true :=
+  combine box16 part16 0 0 (570000) part17 part18 rfl checked17 checked18
+
+private theorem checked0 : branches.guarantees list start ClearingLanes.central = true :=
+  combine start branches 3 1 (0) part1 part16 rfl checked1 checked16
+
+end SubtreeChecks
+
 theorem sound : Shrinks start ClearingLanes.central :=
-  tree branches licensed (by decide +kernel)
+  tree branches licensed SubtreeChecks.checked0
 
 end
 end ElevenPilot.Clearing.ClearingCoolBL30

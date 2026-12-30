@@ -2,6 +2,7 @@ module
 public import ClearingWarmBL0
 public import ClearingWarmBL1
 @[expose] public section
+set_option Elab.async false
 
 namespace ElevenPilot.Clearing.ClearingWarmB
 noncomputable section

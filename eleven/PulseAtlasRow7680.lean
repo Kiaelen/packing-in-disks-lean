@@ -6,9 +6,43 @@ public import PulseAtlasData
 namespace ElevenPilot.Badge.Pulse.PulseAtlas
 set_option maxRecDepth 8192
 set_option maxHeartbeats 1200000000
+set_option Elab.async false
 
-theorem row7680 : rail.stageOK 26 code cue 9 7680 := by
+private theorem chunk0 : rail.stageOK 26 code cue 6 7680 := by
   unfold Rail.stageOK
   decide +kernel
+
+private theorem chunk1 : rail.stageOK 26 code cue 6 7744 := by
+  unfold Rail.stageOK
+  decide +kernel
+
+private theorem chunk2 : rail.stageOK 26 code cue 6 7808 := by
+  unfold Rail.stageOK
+  decide +kernel
+
+private theorem chunk3 : rail.stageOK 26 code cue 6 7872 := by
+  unfold Rail.stageOK
+  decide +kernel
+
+private theorem chunk4 : rail.stageOK 26 code cue 6 7936 := by
+  unfold Rail.stageOK
+  decide +kernel
+
+private theorem chunk5 : rail.stageOK 26 code cue 6 8000 := by
+  unfold Rail.stageOK
+  decide +kernel
+
+private theorem chunk6 : rail.stageOK 26 code cue 6 8064 := by
+  unfold Rail.stageOK
+  decide +kernel
+
+private theorem chunk7 : rail.stageOK 26 code cue 6 8128 := by
+  unfold Rail.stageOK
+  decide +kernel
+
+theorem row7680 : rail.stageOK 26 code cue 9 7680 :=
+  Rail.stageOK.split
+    (Rail.stageOK.split (Rail.stageOK.split chunk0 chunk1) (Rail.stageOK.split chunk2 chunk3))
+    (Rail.stageOK.split (Rail.stageOK.split chunk4 chunk5) (Rail.stageOK.split chunk6 chunk7))
 
 end ElevenPilot.Badge.Pulse.PulseAtlas

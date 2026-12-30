@@ -5,6 +5,7 @@ public import ClearingBridge
 public import ClearingGuard
 public import ClearingLanes
 @[expose] public section
+set_option Elab.async false
 
 /-! Joining both height ranges and the final contraction. -/
 namespace ElevenPilot.Clearing

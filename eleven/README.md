@@ -60,10 +60,26 @@ LEAN_NUM_THREADS=2 lake build Challenge Solution
 
 The full proof is large. Reduce concurrency on memory-limited machines. The arguments are independent of the generated object files. For an audit of dependencies, import only `Solution` in a fresh file and use `#print axioms` on each named theorem. [comparator.json](comparator.json) records the target list and permitted axioms. A build of the statement alone only checks that the questions are well formed.
 
+### Reproducibility correction
+
+The earlier [snapshot](https://github.com/Kiaelen/packing-in-disks-lean/tree/50b984db49143ef48a61d706a98c2265a2c8b8fa/eleven) omitted an arc lemma because two development files had the same module name. Cached objects masked that error. A clean checkout needs both [ElevenTipMixed](ElevenTipMixed.lean), for the partial arc estimate, and [ElevenMixed](ElevenMixed.lean), for equality with varying side lengths. The earlier [hosted check](https://github.com/Kiaelen/packing-in-disks-lean/actions/runs/52489113352) separately exhausted memory during the build.
+
+This revision includes both modules. The largest finite checks now use smaller proofs with explicit composition lemmas. Several groups of checks also run sequentially within each module. The statements and the ten names in `comparator.json` are unchanged. Start with a fresh checkout to avoid mixing build artifacts from the two versions.
+
+### Relation to the open-square formulation
+
+The [isometry adapter](../adapters/ElevenArena.lean) proves that the frame model and the open-square definition in Packing Arena give the same feasible radii. It transfers the exact minimum and a 60-place lower bound. This optional file is outside the ten-theorem comparison. Running it locally does not issue an Arena certificate.
+
+After building this project, run the following from this directory.
+
+```sh
+lake env lean -R .. ../adapters/ElevenArena.lean
+```
+
 ## Attribution
 
 Milan Kovacic found the arrangement in 2006. Packing Arena credits its [starting coordinates](https://github.com/Darkstorme697/PackingArena-Verify/blob/5b9f3a58bb93c87f344bbee1ffcfce59f6cd5ced/data/records/squincir/11.json) to Yanis Gomes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The model here uses a frame fixed to the seventh square. The new integer seed comes from refining the contact equations. A separate exact arithmetic proof checks its enclosure and the full feasible interval. The starting data retain their own license.
 
 This project reuses the [twelve-square development](../TwelvePort/) and the geometry of the [grid project](../dyadic/). The earlier grid witness has an independent strict upper bound. No claim of priority or human peer review is made here.
 
-Kiaelen is the human project author and responsible maintainer. OpenAI Codex agents developed and formalized the mathematical arguments, produced the certificate data and wrote the documentation. Gemini agents contributed research, independent checks and Lean automation. No human proof check is claimed. This Lean project and its documentation are under the repository's [Apache-2.0 license](../LICENSE). The linked paper and third-party material retain their own terms.
+Kiaelen is the human project author and responsible maintainer. OpenAI Codex agents developed and formalized the mathematical arguments, produced the certificate data and wrote the documentation. Gemini agents contributed research, independent checks, build profiling and Lean proofs that split large finite checks into smaller steps. No human proof check is claimed. This Lean project and its documentation are under the repository's [Apache-2.0 license](../LICENSE). The linked paper and third-party material retain their own terms.

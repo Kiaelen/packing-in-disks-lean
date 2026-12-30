@@ -9,6 +9,7 @@ public import ClearingWarmAL6
 public import ClearingWarmAL7
 public import ClearingWarmAL8
 @[expose] public section
+set_option Elab.async false
 
 namespace ElevenPilot.Clearing.ClearingWarmA
 noncomputable section

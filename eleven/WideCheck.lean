@@ -1,6 +1,7 @@
 module
 public import WideData
 @[expose] public section
+set_option Elab.async false
 namespace LocalEleven
 open Quadratic ElevenRoot
 set_option maxRecDepth 8192

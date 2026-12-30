@@ -1,6 +1,7 @@
 module
 public import ClearingCentre
 @[expose] public section
+set_option Elab.async false
 
 /-! Necessary bounds for one step of the eight-site contraction. -/
 

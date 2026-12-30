@@ -5,6 +5,7 @@ namespace ElevenPilot.Clearing.Fifth
 open Pressure Pressure.Rim
 set_option maxHeartbeats 1500000000
 set_option maxRecDepth 16384
+set_option Elab.async false
 
 def page (i : ℕ) : ℕ :=
   (if i < 16 then
@@ -80,75 +81,115 @@ private theorem join5 {w : Twelve.Three.Cell} {x y k : ℤ} {v : Bool} {a b : Tr
     verify chart Soft233.table.depth (.cut x y v k a b) w=true := by
   simp only [verify,c,l,r,Bool.and_self]
 
-def part5_1 : Tree := (.cut 145704 136044 false (107852) (.cut 145704 136044 true (-80250) (.cut 129017 136044 false (94051) (.price 129017 129017 (59097) (59096))
-  (.cut 129017 118112 true (-93625) (.cut 118476 118112 false (100951) (.price 118476 118112 (59396) (59395))
-  (.cut 118476 111945 true (-100313) (.cut 112537 111945 false (104401) (.cut 112537 111945 true (-102357) (.cut 110622 111945 false (103379) (.price 110622 110622 (59348) (59347))
-  (.price 110622 109647 (56300) (60478)))
-  (.price 112537 111945 (58933) (58932)))
-  (.cut 112537 108659 true (-103657) (.price 109379 108659 (57498) (61077))
-  (.cut 112537 108659 false (106126) (.cut 112537 108659 true (-101985) (.price 110974 108659 (55958) (60306))
-  (.cut 112537 108659 false (105263) (.price 112537 108659 (58688) (58687))
-  (.price 112537 107815 (55187) (59536))))
-  (.price 112537 106961 (55958) (59536)))))
-  (.cut 118476 111945 false (104401) (.price 118476 111945 (58543) (58542))
-  (.cut 118476 108659 true (-96969) (.cut 115567 108659 false (106126) (.price 115567 108659 (58172) (58171))
-  (.cut 115567 106961 true (-98641) (.cut 114067 106961 false (106989) (.price 114067 106961 (58000) (57999))
-  (.price 114067 106098 (54417) (58765)))
-  (.price 115567 106961 (57464) (57463))))
-  (.price 118476 108659 (57080) (57079))))))
-  (.price 129017 118112 (56087) (56086))))
-  (.price 145704 136044 (51339) (51338)))
-  (.cut 145704 105226 true (-79363) (.cut 129659 105226 true (-92295) (.cut 119601 105226 true (-98761) (.cut 113959 105226 true (-101994) (.cut 110966 105226 true (-103610) (.price 109425 105226 (56681) (61055))
-  (.price 110966 105226 (55936) (60310)))
-  (.price 113959 105226 (55191) (58821)))
-  (.cut 119601 105226 false (113726) (.cut 119601 105226 true (-95528) (.cut 116835 105226 false (110789) (.cut 116835 105226 true (-97145) (.price 115410 105226 (53702) (58076))
-  (.cut 116835 105226 false (109320) (.price 116835 105226 (56819) (56818))
-  (.price 116835 103718 (52957) (57331))))
-  (.price 116835 102181 (53702) (57331)))
-  (.cut 119601 105226 false (110789) (.price 119601 105226 (56149) (56148))
-  (.cut 119601 102181 true (-93912) (.price 118231 102181 (52212) (56586))
-  (.price 119601 102181 (55164) (55163)))))
-  (.cut 119601 99017 true (-95528) (.price 116835 99017 (53702) (57331))
-  (.price 119601 99017 (52212) (55841)))))
-  (.cut 129659 105226 false (118755) (.cut 129659 105226 true (-85829) (.cut 124822 105226 false (113303) (.price 124822 105226 (54817) (54816))
-  (.cut 124822 99480 true (-89062) (.cut 122261 99480 false (116029) (.price 122261 99480 (54308) (54307))
-  (.price 122261 96447 (50722) (54351)))
-  (.price 124822 99480 (52958) (52957))))
-  (.price 129659 105226 (52026) (52025)))
-  (.cut 129659 93297 true (-85829) (.cut 124822 93297 true (-89062) (.price 122261 93297 (50722) (54351))
-  (.price 124822 93297 (49232) (52862)))
-  (.cut 129659 93297 false (124207) (.cut 129659 93297 true (-82596) (.cut 127287 93297 false (121481) (.price 127287 93297 (51579) (51578))
-  (.price 127287 90023 (47743) (51372)))
-  (.price 129659 93297 (50173) (50172)))
-  (.cut 129659 86617 true (-82596) (.price 127287 86617 (47743) (51372))
-  (.cut 129659 86617 false (126933) (.cut 129659 86617 true (-80980) (.price 128484 86617 (46253) (50627))
-  (.price 129659 86617 (49236) (49235)))
-  (.cut 129659 83067 true (-80980) (.price 128484 83067 (46253) (50627))
-  (.price 129659 83067 (45508) (49882)))))))))
-  (.cut 145704 105226 false (126778) (.cut 145704 105226 true (-66432) (.cut 138297 105226 false (117315) (.price 138297 105226 (50070) (50069))
-  (.cut 138297 94976 true (-72898) (.price 134142 94976 (48608) (48607))
-  (.price 138297 94976 (46194) (46193))))
-  (.price 145704 105226 (42468) (42467)))
-  (.cut 145704 83273 true (-66432) (.cut 138297 83273 true (-72898) (.cut 134142 83273 false (130460) (.cut 134142 83273 true (-76131) (.cut 131943 83273 false (128619) (.cut 131943 83273 true (-77747) (.price 130812 83273 (48441) (48440))
-  (.price 131943 83273 (48038) (48037)))
-  (.cut 131943 80795 true (-77747) (.price 130812 80795 (45056) (49137))
-  (.price 131943 80795 (45056) (48393))))
-  (.price 134142 83273 (47139) (47138)))
-  (.cut 134142 78243 true (-75571) (.price 132330 78243 (45056) (48135))
-  (.cut 134142 78243 false (132301) (.price 134142 78243 (45056) (46903))
-  (.cut 134142 75613 true (-74235) (.price 133243 75613 (45056) (47519))
-  (.cut 134142 75613 false (133221) (.price 134142 75613 (45902) (45901))
-  (.cut 134142 74267 true (-73567) (.price 133694 74267 (45766) (45765))
-  (.price 134142 74267 (45421) (45420))))))))
-  (.cut 138297 83273 false (132537) (.price 138297 83273 (45138) (45137))
-  (.cut 138297 75269 true (-69665) (.cut 136259 75269 false (134398) (.price 136259 75269 (45050) (45049))
-  (.price 136259 72514 (44557) (44556)))
-  (.price 138297 75269 (43015) (43014)))))
-  (.cut 145704 83273 false (136241) (.price 145704 83273 (41024) (41023))
-  (.cut 145704 69693 true (-59966) (.cut 142145 69693 true (-63199) (.price 140258 69693 (41356) (41355))
-  (.price 142145 69693 (39730) (39729)))
-  (.price 145704 69693 (37538) (37537))))))))
-private theorem test5_1 : verify chart Soft233.table.depth part5_1 ⟨70000,-107000,165667,-53500⟩=true := by decide +kernel
+def part5_1_0 : Tree := (.cut 145704 136044 true (-80250) (.cut 129017 136044 false 94051 (.price 129017 129017 59097 59096)
+  (.cut 129017 118112 true (-93625) (.cut 118476 118112 false 100951 (.price 118476 118112 59396 59395)
+  (.cut 118476 111945 true (-100313) (.cut 112537 111945 false 104401 (.cut 112537 111945 true (-102357) (.cut 110622 111945 false 103379 (.price 110622 110622 59348 59347)
+  (.price 110622 109647 56300 60478))
+  (.price 112537 111945 58933 58932))
+  (.cut 112537 108659 true (-103657) (.price 109379 108659 57498 61077)
+  (.cut 112537 108659 false 106126 (.cut 112537 108659 true (-101985) (.price 110974 108659 55958 60306)
+  (.cut 112537 108659 false 105263 (.price 112537 108659 58688 58687)
+  (.price 112537 107815 55187 59536)))
+  (.price 112537 106961 55958 59536))))
+  (.cut 118476 111945 false 104401 (.price 118476 111945 58543 58542)
+  (.cut 118476 108659 true (-96969) (.cut 115567 108659 false 106126 (.price 115567 108659 58172 58171)
+  (.cut 115567 106961 true (-98641) (.cut 114067 106961 false 106989 (.price 114067 106961 58000 57999)
+  (.price 114067 106098 54417 58765))
+  (.price 115567 106961 57464 57463)))
+  (.price 118476 108659 57080 57079)))))
+  (.price 129017 118112 56087 56086)))
+  (.price 145704 136044 51339 51338))
+private theorem test5_1_0 : verify chart Soft233.table.depth part5_1_0 (halfCell (narrow ⟨70000,-107000,165667,-53500⟩ 145704 136044) false false 107852)=true := by decide +kernel
+def part5_1_1_0_0 : Tree := (.cut 119601 105226 true (-98761) (.cut 113959 105226 true (-101994) (.cut 110966 105226 true (-103610) (.price 109425 105226 56681 61055)
+  (.price 110966 105226 55936 60310))
+  (.price 113959 105226 55191 58821))
+  (.cut 119601 105226 false 113726 (.cut 119601 105226 true (-95528) (.cut 116835 105226 false 110789 (.cut 116835 105226 true (-97145) (.price 115410 105226 53702 58076)
+  (.cut 116835 105226 false 109320 (.price 116835 105226 56819 56818)
+  (.price 116835 103718 52957 57331)))
+  (.price 116835 102181 53702 57331))
+  (.cut 119601 105226 false 110789 (.price 119601 105226 56149 56148)
+  (.cut 119601 102181 true (-93912) (.price 118231 102181 52212 56586)
+  (.price 119601 102181 55164 55163))))
+  (.cut 119601 99017 true (-95528) (.price 116835 99017 53702 57331)
+  (.price 119601 99017 52212 55841))))
+private theorem test5_1_1_0_0 : verify chart Soft233.table.depth part5_1_1_0_0 (halfCell (narrow (halfCell (narrow (halfCell (narrow ⟨70000,-107000,165667,-53500⟩ 145704 136044) false true 107852) 145704 105226) true false (-79363)) 129659 105226) true false (-92295))=true := by decide +kernel
+def part5_1_1_0_1 : Tree := (.cut 129659 105226 false 118755 (.cut 129659 105226 true (-85829) (.cut 124822 105226 false 113303 (.price 124822 105226 54817 54816)
+  (.cut 124822 99480 true (-89062) (.cut 122261 99480 false 116029 (.price 122261 99480 54308 54307)
+  (.price 122261 96447 50722 54351))
+  (.price 124822 99480 52958 52957)))
+  (.price 129659 105226 52026 52025))
+  (.cut 129659 93297 true (-85829) (.cut 124822 93297 true (-89062) (.price 122261 93297 50722 54351)
+  (.price 124822 93297 49232 52862))
+  (.cut 129659 93297 false 124207 (.cut 129659 93297 true (-82596) (.cut 127287 93297 false 121481 (.price 127287 93297 51579 51578)
+  (.price 127287 90023 47743 51372))
+  (.price 129659 93297 50173 50172))
+  (.cut 129659 86617 true (-82596) (.price 127287 86617 47743 51372)
+  (.cut 129659 86617 false 126933 (.cut 129659 86617 true (-80980) (.price 128484 86617 46253 50627)
+  (.price 129659 86617 49236 49235))
+  (.cut 129659 83067 true (-80980) (.price 128484 83067 46253 50627)
+  (.price 129659 83067 45508 49882)))))))
+private theorem test5_1_1_0_1 : verify chart Soft233.table.depth part5_1_1_0_1 (halfCell (narrow (halfCell (narrow (halfCell (narrow ⟨70000,-107000,165667,-53500⟩ 145704 136044) false true 107852) 145704 105226) true false (-79363)) 129659 105226) true true (-92295))=true := by decide +kernel
+def part5_1_1_0 : Tree := .cut 129659 105226 true (-92295) part5_1_1_0_0 part5_1_1_0_1
+private theorem test5_1_1_0 : verify chart Soft233.table.depth part5_1_1_0 (halfCell (narrow (halfCell (narrow ⟨70000,-107000,165667,-53500⟩ 145704 136044) false true 107852) 145704 105226) true false (-79363))=true := by
+  unfold part5_1_1_0
+  apply join5
+  · decide +kernel
+  · exact test5_1_1_0_0
+  · exact test5_1_1_0_1
+def part5_1_1_1_0 : Tree := (.cut 145704 105226 true (-66432) (.cut 138297 105226 false 117315 (.price 138297 105226 50070 50069)
+  (.cut 138297 94976 true (-72898) (.price 134142 94976 48608 48607)
+  (.price 138297 94976 46194 46193)))
+  (.price 145704 105226 42468 42467))
+private theorem test5_1_1_1_0 : verify chart Soft233.table.depth part5_1_1_1_0 (halfCell (narrow (halfCell (narrow (halfCell (narrow ⟨70000,-107000,165667,-53500⟩ 145704 136044) false true 107852) 145704 105226) true true (-79363)) 145704 105226) false false 126778)=true := by decide +kernel
+def part5_1_1_1_1_0 : Tree := (.cut 138297 83273 true (-72898) (.cut 134142 83273 false 130460 (.cut 134142 83273 true (-76131) (.cut 131943 83273 false 128619 (.cut 131943 83273 true (-77747) (.price 130812 83273 48441 48440)
+  (.price 131943 83273 48038 48037))
+  (.cut 131943 80795 true (-77747) (.price 130812 80795 45056 49137)
+  (.price 131943 80795 45056 48393)))
+  (.price 134142 83273 47139 47138))
+  (.cut 134142 78243 true (-75571) (.price 132330 78243 45056 48135)
+  (.cut 134142 78243 false 132301 (.price 134142 78243 45056 46903)
+  (.cut 134142 75613 true (-74235) (.price 133243 75613 45056 47519)
+  (.cut 134142 75613 false 133221 (.price 134142 75613 45902 45901)
+  (.cut 134142 74267 true (-73567) (.price 133694 74267 45766 45765)
+  (.price 134142 74267 45421 45420)))))))
+  (.cut 138297 83273 false 132537 (.price 138297 83273 45138 45137)
+  (.cut 138297 75269 true (-69665) (.cut 136259 75269 false 134398 (.price 136259 75269 45050 45049)
+  (.price 136259 72514 44557 44556))
+  (.price 138297 75269 43015 43014))))
+private theorem test5_1_1_1_1_0 : verify chart Soft233.table.depth part5_1_1_1_1_0 (halfCell (narrow (halfCell (narrow (halfCell (narrow (halfCell (narrow ⟨70000,-107000,165667,-53500⟩ 145704 136044) false true 107852) 145704 105226) true true (-79363)) 145704 105226) false true 126778) 145704 83273) true false (-66432))=true := by decide +kernel
+def part5_1_1_1_1_1 : Tree := (.cut 145704 83273 false 136241 (.price 145704 83273 41024 41023)
+  (.cut 145704 69693 true (-59966) (.cut 142145 69693 true (-63199) (.price 140258 69693 41356 41355)
+  (.price 142145 69693 39730 39729))
+  (.price 145704 69693 37538 37537)))
+private theorem test5_1_1_1_1_1 : verify chart Soft233.table.depth part5_1_1_1_1_1 (halfCell (narrow (halfCell (narrow (halfCell (narrow (halfCell (narrow ⟨70000,-107000,165667,-53500⟩ 145704 136044) false true 107852) 145704 105226) true true (-79363)) 145704 105226) false true 126778) 145704 83273) true true (-66432))=true := by decide +kernel
+def part5_1_1_1_1 : Tree := .cut 145704 83273 true (-66432) part5_1_1_1_1_0 part5_1_1_1_1_1
+private theorem test5_1_1_1_1 : verify chart Soft233.table.depth part5_1_1_1_1 (halfCell (narrow (halfCell (narrow (halfCell (narrow ⟨70000,-107000,165667,-53500⟩ 145704 136044) false true 107852) 145704 105226) true true (-79363)) 145704 105226) false true 126778)=true := by
+  unfold part5_1_1_1_1
+  apply join5
+  · decide +kernel
+  · exact test5_1_1_1_1_0
+  · exact test5_1_1_1_1_1
+def part5_1_1_1 : Tree := .cut 145704 105226 false 126778 part5_1_1_1_0 part5_1_1_1_1
+private theorem test5_1_1_1 : verify chart Soft233.table.depth part5_1_1_1 (halfCell (narrow (halfCell (narrow ⟨70000,-107000,165667,-53500⟩ 145704 136044) false true 107852) 145704 105226) true true (-79363))=true := by
+  unfold part5_1_1_1
+  apply join5
+  · decide +kernel
+  · exact test5_1_1_1_0
+  · exact test5_1_1_1_1
+def part5_1_1 : Tree := .cut 145704 105226 true (-79363) part5_1_1_0 part5_1_1_1
+private theorem test5_1_1 : verify chart Soft233.table.depth part5_1_1 (halfCell (narrow ⟨70000,-107000,165667,-53500⟩ 145704 136044) false true 107852)=true := by
+  unfold part5_1_1
+  apply join5
+  · decide +kernel
+  · exact test5_1_1_0
+  · exact test5_1_1_1
+def part5_1 : Tree := .cut 145704 136044 false 107852 part5_1_0 part5_1_1
+private theorem test5_1 : verify chart Soft233.table.depth part5_1 ⟨70000,-107000,165667,-53500⟩=true := by
+  unfold part5_1
+  apply join5
+  · decide +kernel
+  · exact test5_1_0
+  · exact test5_1_1
 
 def part5_2 : Tree := (.cut 165667 136044 false (117833) (.price 165667 136044 (29350) (29349))
   (.cut 165667 94376 true (-26750) (.cut 157658 94376 false (137745) (.price 157658 94376 (32683) (32682))
@@ -212,87 +253,127 @@ def part5_5 : Tree := (.cut 145704 136044 true (80250) (.price 145704 136044 (-2
   (.price 109380 108659 (-34269) (-30741)))))))))
 private theorem test5_5 : verify chart Soft233.table.depth part5_5 ⟨70000,53500,107852,107000⟩=true := by decide +kernel
 
-def part5_6 : Tree := (.cut 145704 105226 false (126778) (.cut 145704 105226 true (66431) (.price 145704 105226 (-18192) (-18193))
-  (.cut 138298 105226 false (117315) (.price 138298 105226 (-24109) (-24110))
-  (.cut 138298 94976 true (72897) (.price 138298 94976 (-20657) (-20658))
-  (.cut 134143 94976 false (122046) (.price 134143 94976 (-23359) (-23360))
-  (.cut 134143 89328 true (76130) (.price 134143 89328 (-21671) (-21672))
+def part5_6_0 : Tree := (.cut 145704 105226 true 66431 (.price 145704 105226 (-18192) (-18193))
+  (.cut 138298 105226 false 117315 (.price 138298 105226 (-24109) (-24110))
+  (.cut 138298 94976 true 72897 (.price 138298 94976 (-20657) (-20658))
+  (.cut 134143 94976 false 122046 (.price 134143 94976 (-23359) (-23360))
+  (.cut 134143 89328 true 76130 (.price 134143 89328 (-21671) (-21672))
   (.price 131944 89328 (-22495) (-22496)))))))
-  (.cut 145704 83273 true (66431) (.cut 145704 83273 false (136241) (.cut 145704 83273 true (59965) (.price 145704 83273 (-14133) (-14134))
+private theorem test5_6_0 : verify chart Soft233.table.depth part5_6_0 (halfCell (narrow ⟨107852,53500,145704,79363⟩ 145704 105226) false false 126778)=true := by decide +kernel
+def part5_6_1_0 : Tree := (.cut 145704 83273 false 136241 (.cut 145704 83273 true 59965 (.price 145704 83273 (-14133) (-14134))
   (.price 142146 83273 (-16736) (-16737)))
-  (.cut 145704 69693 true (59965) (.cut 145704 69693 false (140972) (.price 145704 69693 (-13257) (-13258))
-  (.cut 145704 61990 true (56732) (.price 145704 61990 (-11353) (-11354))
+  (.cut 145704 69693 true 59965 (.cut 145704 69693 false 140972 (.price 145704 69693 (-13257) (-13258))
+  (.cut 145704 61990 true 56732 (.price 145704 61990 (-11353) (-11354))
   (.price 143960 61990 (-12937) (-12938))))
-  (.cut 142146 69693 true (63198) (.cut 142146 69693 false (139193) (.price 142146 69693 (-15157) (-15158))
-  (.cut 142146 64970 true (61581) (.price 142146 64970 (-14029) (-14030))
+  (.cut 142146 69693 true 63198 (.cut 142146 69693 false 139193 (.price 142146 69693 (-15157) (-15158))
+  (.cut 142146 64970 true 61581 (.price 142146 64970 (-14029) (-14030))
   (.price 141212 64970 (-14861) (-14862))))
-  (.cut 140259 69693 false (138250) (.cut 140259 69693 true (64814) (.price 140259 69693 (-16109) (-16110))
-  (.cut 139288 69693 false (137245) (.price 139288 69693 (-16840) (-16841))
+  (.cut 140259 69693 false 138250 (.cut 140259 69693 true 64814 (.price 140259 69693 (-16109) (-16110))
+  (.cut 139288 69693 false 137245 (.price 139288 69693 (-16840) (-16841))
   (.price 139288 68116 (-20262) (-15606))))
-  (.cut 140259 66508 true (64814) (.cut 140259 66508 false (139254) (.price 140259 66508 (-15901) (-15902))
-  (.cut 140259 64870 true (64006) (.price 140259 64870 (-15420) (-15421))
+  (.cut 140259 66508 true 64814 (.cut 140259 66508 false 139254 (.price 140259 66508 (-15901) (-15902))
+  (.cut 140259 64870 true 64006 (.price 140259 64870 (-15420) (-15421))
   (.price 139776 64870 (-19559) (-15360))))
   (.price 139288 66508 (-19784) (-15360)))))))
-  (.cut 138298 83273 true (72897) (.cut 138298 83273 false (132538) (.cut 138298 83273 true (69664) (.price 138298 83273 (-18717) (-18718))
-  (.cut 136260 83273 false (129658) (.price 136260 83273 (-20201) (-20202))
-  (.cut 136260 79365 true (71280) (.price 136260 79365 (-19250) (-19251))
-  (.cut 135212 79365 false (131098) (.price 135212 79365 (-19977) (-19978))
+private theorem test5_6_1_0 : verify chart Soft233.table.depth part5_6_1_0 (halfCell (narrow (halfCell (narrow ⟨107852,53500,145704,79363⟩ 145704 105226) false true 126778) 145704 83273) true false 66431)=true := by decide +kernel
+def part5_6_1_1_0 : Tree := (.cut 138298 83273 false 132538 (.cut 138298 83273 true 69664 (.price 138298 83273 (-18717) (-18718))
+  (.cut 136260 83273 false 129658 (.price 136260 83273 (-20201) (-20202))
+  (.cut 136260 79365 true 71280 (.price 136260 79365 (-19250) (-19251))
+  (.cut 135212 79365 false 131098 (.price 135212 79365 (-19977) (-19978))
   (.price 135212 77341 (-22894) (-18439))))))
-  (.cut 138298 75268 true (69664) (.cut 138298 75268 false (135418) (.cut 138298 75268 true (68047) (.price 138298 75268 (-17700) (-17701))
-  (.cut 137289 75268 false (133978) (.price 137289 75268 (-18509) (-18510))
+  (.cut 138298 75268 true 69664 (.cut 138298 75268 false 135418 (.cut 138298 75268 true 68047 (.price 138298 75268 (-17700) (-17701))
+  (.cut 137289 75268 false 133978 (.price 137289 75268 (-18509) (-18510))
   (.price 137289 73143 (-21567) (-17111))))
-  (.cut 138298 70964 true (68047) (.cut 138298 70964 false (136858) (.cut 138298 70964 true (67239) (.price 138298 70964 (-17228) (-17229))
+  (.cut 138298 70964 true 68047 (.cut 138298 70964 false 136858 (.cut 138298 70964 true 67239 (.price 138298 70964 (-17228) (-17229))
   (.price 137796 70964 (-20903) (-16448)))
   (.price 138298 68728 (-20240) (-15784)))
   (.price 137289 70964 (-20705) (-16448))))
-  (.cut 136260 75268 false (134399) (.price 136260 75268 (-22036) (-17775))
+  (.cut 136260 75268 false 134399 (.price 136260 75268 (-22036) (-17775))
   (.price 136260 72512 (-21179) (-16917)))))
-  (.cut 134143 83273 false (130460) (.cut 134143 83273 true (76130) (.cut 134143 83273 false (128619) (.price 134143 83273 (-21287) (-21288))
-  (.cut 134143 80795 true (74513) (.price 134143 80795 (-20562) (-20563))
+private theorem test5_6_1_1_0 : verify chart Soft233.table.depth part5_6_1_1_0 (halfCell (narrow (halfCell (narrow (halfCell (narrow ⟨107852,53500,145704,79363⟩ 145704 105226) false true 126778) 145704 83273) true true 66431) 138298 83273) true false 72897)=true := by decide +kernel
+def part5_6_1_1_1 : Tree := (.cut 134143 83273 false 130460 (.cut 134143 83273 true 76130 (.cut 134143 83273 false 128619 (.price 134143 83273 (-21287) (-21288))
+  (.cut 134143 80795 true 74513 (.price 134143 80795 (-20562) (-20563))
   (.price 133054 80795 (-23852) (-19581))))
   (.price 131944 83273 (-23852) (-20429)))
-  (.price 134143 78243 (-22154) (-18733))))))
-private theorem test5_6 : verify chart Soft233.table.depth part5_6 ⟨107852,53500,145704,79363⟩=true := by decide +kernel
+  (.price 134143 78243 (-22154) (-18733)))
+private theorem test5_6_1_1_1 : verify chart Soft233.table.depth part5_6_1_1_1 (halfCell (narrow (halfCell (narrow (halfCell (narrow ⟨107852,53500,145704,79363⟩ 145704 105226) false true 126778) 145704 83273) true true 66431) 138298 83273) true true 72897)=true := by decide +kernel
+def part5_6_1_1 : Tree := .cut 138298 83273 true 72897 part5_6_1_1_0 part5_6_1_1_1
+private theorem test5_6_1_1 : verify chart Soft233.table.depth part5_6_1_1 (halfCell (narrow (halfCell (narrow ⟨107852,53500,145704,79363⟩ 145704 105226) false true 126778) 145704 83273) true true 66431)=true := by
+  unfold part5_6_1_1
+  apply join5
+  · decide +kernel
+  · exact test5_6_1_1_0
+  · exact test5_6_1_1_1
+def part5_6_1 : Tree := .cut 145704 83273 true 66431 part5_6_1_0 part5_6_1_1
+private theorem test5_6_1 : verify chart Soft233.table.depth part5_6_1 (halfCell (narrow ⟨107852,53500,145704,79363⟩ 145704 105226) false true 126778)=true := by
+  unfold part5_6_1
+  apply join5
+  · decide +kernel
+  · exact test5_6_1_0
+  · exact test5_6_1_1
+def part5_6 : Tree := .cut 145704 105226 false 126778 part5_6_0 part5_6_1
+private theorem test5_6 : verify chart Soft233.table.depth part5_6 ⟨107852,53500,145704,79363⟩=true := by
+  unfold part5_6
+  apply join5
+  · decide +kernel
+  · exact test5_6_0
+  · exact test5_6_1
 
-def part5_7 : Tree := (.cut 129659 105226 true (92294) (.cut 129659 105226 false (118755) (.cut 129659 105226 true (85828) (.price 129659 105226 (-25675) (-25676))
-  (.cut 124823 105226 false (113303) (.price 124823 105226 (-28341) (-28342))
-  (.cut 124823 99480 true (89061) (.cut 124823 99480 false (116029) (.price 124823 99480 (-27097) (-27098))
-  (.cut 124823 96447 true (87444) (.price 124823 96447 (-26171) (-26172))
+def part5_7_0_0 : Tree := (.cut 129659 105226 true 85828 (.price 129659 105226 (-25675) (-25676))
+  (.cut 124823 105226 false 113303 (.price 124823 105226 (-28341) (-28342))
+  (.cut 124823 99480 true 89061 (.cut 124823 99480 false 116029 (.price 124823 99480 (-27097) (-27098))
+  (.cut 124823 96447 true 87444 (.price 124823 96447 (-26171) (-26172))
   (.price 123555 96447 (-29245) (-25382))))
-  (.cut 122262 99480 false (116029) (.cut 122262 99480 true (90677) (.price 122262 99480 (-27528) (-27529))
+  (.cut 122262 99480 false 116029 (.cut 122262 99480 true 90677 (.price 122262 99480 (-27528) (-27529))
   (.price 120945 99480 (-30501) (-26638)))
   (.price 122262 96447 (-29245) (-25382))))))
-  (.cut 129659 93297 true (85828) (.cut 129659 93297 false (124207) (.cut 129659 93297 true (82595) (.cut 129659 93297 false (121481) (.price 129659 93297 (-24407) (-24408))
-  (.cut 129659 90023 true (80979) (.price 129659 90023 (-23521) (-23522))
+private theorem test5_7_0_0 : verify chart Soft233.table.depth part5_7_0_0 (halfCell (narrow (halfCell (narrow ⟨107852,79363,145704,105226⟩ 129659 105226) true false 92294) 129659 105226) false false 118755)=true := by decide +kernel
+def part5_7_0_1 : Tree := (.cut 129659 93297 true 85828 (.cut 129659 93297 false 124207 (.cut 129659 93297 true 82595 (.cut 129659 93297 false 121481 (.price 129659 93297 (-24407) (-24408))
+  (.cut 129659 90023 true 80979 (.price 129659 90023 (-23521) (-23522))
   (.price 128485 90023 (-23910) (-23911))))
-  (.cut 127287 93297 false (121481) (.cut 127287 93297 true (84211) (.price 127287 93297 (-24857) (-24858))
+  (.cut 127287 93297 false 121481 (.cut 127287 93297 true 84211 (.price 127287 93297 (-24857) (-24858))
   (.price 126067 93297 (-25259) (-25260)))
   (.price 127287 90023 (-26733) (-22870))))
-  (.cut 129659 86617 true (82595) (.cut 129659 86617 false (126933) (.price 129659 86617 (-25477) (-21614))
+  (.cut 129659 86617 true 82595 (.cut 129659 86617 false 126933 (.price 129659 86617 (-25477) (-21614))
   (.price 129659 83067 (-24221) (-20358)))
   (.price 127287 86617 (-25314) (-21614))))
-  (.cut 124823 93297 true (89061) (.cut 124823 93297 false (121789) (.price 124823 93297 (-27847) (-24126))
-  (.cut 124823 89645 true (87444) (.price 124823 89645 (-26449) (-22728))
+  (.cut 124823 93297 true 89061 (.cut 124823 93297 false 121789 (.price 124823 93297 (-27847) (-24126))
+  (.cut 124823 89645 true 87444 (.price 124823 89645 (-26449) (-22728))
   (.price 123555 89645 (-27033) (-22728))))
-  (.cut 122262 93297 false (120508) (.price 122262 93297 (-28437) (-24126))
-  (.price 122262 91206 (-27629) (-23318))))))
-  (.cut 119601 105226 true (98760) (.cut 119601 105226 false (113726) (.cut 119601 105226 true (95527) (.cut 119601 105226 false (110789) (.price 119601 105226 (-29642) (-29643))
-  (.cut 119601 102181 true (93910) (.price 119601 102181 (-28719) (-28720))
+  (.cut 122262 93297 false 120508 (.price 122262 93297 (-28437) (-24126))
+  (.price 122262 91206 (-27629) (-23318)))))
+private theorem test5_7_0_1 : verify chart Soft233.table.depth part5_7_0_1 (halfCell (narrow (halfCell (narrow ⟨107852,79363,145704,105226⟩ 129659 105226) true false 92294) 129659 105226) false true 118755)=true := by decide +kernel
+def part5_7_0 : Tree := .cut 129659 105226 false 118755 part5_7_0_0 part5_7_0_1
+private theorem test5_7_0 : verify chart Soft233.table.depth part5_7_0 (halfCell (narrow ⟨107852,79363,145704,105226⟩ 129659 105226) true false 92294)=true := by
+  unfold part5_7_0
+  apply join5
+  · decide +kernel
+  · exact test5_7_0_0
+  · exact test5_7_0_1
+def part5_7_1 : Tree := (.cut 119601 105226 true 98760 (.cut 119601 105226 false 113726 (.cut 119601 105226 true 95527 (.cut 119601 105226 false 110789 (.price 119601 105226 (-29642) (-29643))
+  (.cut 119601 102181 true 93910 (.price 119601 102181 (-28719) (-28720))
   (.price 118232 102181 (-31563) (-27797))))
-  (.cut 116836 105226 false (110789) (.cut 116836 105226 true (97143) (.price 116836 105226 (-30021) (-30022))
+  (.cut 116836 105226 false 110789 (.cut 116836 105226 true 97143 (.price 116836 105226 (-30021) (-30022))
   (.price 115412 105226 (-32916) (-29150)))
   (.price 116836 102181 (-31563) (-27797))))
-  (.cut 119601 99017 true (95527) (.cut 119601 99017 false (116663) (.price 119601 99017 (-30209) (-26444))
-  (.cut 119601 95725 true (93910) (.price 119601 95725 (-28855) (-25090))
+  (.cut 119601 99017 true 95527 (.cut 119601 99017 false 116663 (.price 119601 99017 (-30209) (-26444))
+  (.cut 119601 95725 true 93910 (.price 119601 95725 (-28855) (-25090))
   (.price 118232 95725 (-29486) (-25090))))
-  (.cut 116836 99017 true (97143) (.price 116836 99017 (-30129) (-26444))
+  (.cut 116836 99017 true 97143 (.price 116836 99017 (-30129) (-26444))
   (.price 115412 99017 (-30786) (-26444)))))
-  (.cut 113959 105226 true (101993) (.cut 113959 105226 false (110905) (.price 113959 105226 (-32862) (-29150))
-  (.cut 113959 102059 true (100376) (.price 113959 102059 (-31455) (-27743))
+  (.cut 113959 105226 true 101993 (.cut 113959 105226 false 110905 (.price 113959 105226 (-32862) (-29150))
+  (.cut 113959 102059 true 100376 (.price 113959 102059 (-31455) (-27743))
   (.price 112479 102059 (-32137) (-27743))))
-  (.cut 110967 105226 true (103609) (.price 110967 105226 (-32834) (-29150))
-  (.price 109426 105226 (-33544) (-29150))))))
-private theorem test5_7 : verify chart Soft233.table.depth part5_7 ⟨107852,79363,145704,105226⟩=true := by decide +kernel
+  (.cut 110967 105226 true 103609 (.price 110967 105226 (-32834) (-29150))
+  (.price 109426 105226 (-33544) (-29150)))))
+private theorem test5_7_1 : verify chart Soft233.table.depth part5_7_1 (halfCell (narrow ⟨107852,79363,145704,105226⟩ 129659 105226) true true 92294)=true := by decide +kernel
+def part5_7 : Tree := .cut 129659 105226 true 92294 part5_7_0 part5_7_1
+private theorem test5_7 : verify chart Soft233.table.depth part5_7 ⟨107852,79363,145704,105226⟩=true := by
+  unfold part5_7
+  apply join5
+  · decide +kernel
+  · exact test5_7_0
+  · exact test5_7_1
 
 def part5_8 : Tree := .cut 145704 105226 true (79363) part5_6 part5_7
 private theorem test5_8 : verify chart Soft233.table.depth part5_8 ⟨107852,53500,145704,107000⟩=true := by
@@ -326,6 +407,41 @@ theorem run : verify chart Soft233.table.depth plan start=true := by
   · exact test5_3
   · exact test5_10
 
-theorem chart_ok : recorded chart Soft233.table Out233.table=true := by decide +kernel
+private def ChartChunk (k i : ℕ) : Prop :=
+  testRange (fun j => decide (Soft233.table.n ≤ j) || check chart Soft233.table Out233.table j) k i = true
+
+private theorem chunkJoin {k i : ℕ} (a : ChartChunk k i) (b : ChartChunk k (i + 2 ^ k)) :
+    ChartChunk (k + 1) i := by
+  rw [ChartChunk, testRange, Bool.and_eq_true]
+  exact ⟨a, b⟩
+
+private theorem chunkTail {k i : ℕ} (h : Soft233.table.n ≤ i) : ChartChunk k i := by
+  rw [ChartChunk]
+  induction k generalizing i with
+  | zero =>
+    rw [testRange, Bool.or_eq_true, decide_eq_true_eq]
+    exact Or.inl h
+  | succ k ih =>
+    rw [testRange, Bool.and_eq_true]
+    exact ⟨ih h, ih (Nat.le_trans h (Nat.le_add_right i (2 ^ k)))⟩
+
+private theorem chartChunk_0 : ChartChunk 7 0 := by unfold ChartChunk; decide +kernel
+private theorem chartChunk_128 : ChartChunk 7 128 := by unfold ChartChunk; decide +kernel
+private theorem chartChunk_256 : ChartChunk 7 256 := by unfold ChartChunk; decide +kernel
+private theorem chartChunk_384 : ChartChunk 7 384 := by unfold ChartChunk; decide +kernel
+private theorem chartChunk_512 : ChartChunk 7 512 := by unfold ChartChunk; decide +kernel
+private theorem chartChunk_640 : ChartChunk 7 640 := by unfold ChartChunk; decide +kernel
+private theorem chartChunk_768 : ChartChunk 7 768 := by unfold ChartChunk; decide +kernel
+private theorem chartChunk_896 : ChartChunk 7 896 := by unfold ChartChunk; decide +kernel
+
+private theorem chart_each : each Soft233.table.n (check chart Soft233.table Out233.table) = true := by
+  change ChartChunk 11 0
+  exact (chunkJoin (chunkJoin (chunkJoin (chunkJoin chartChunk_0 chartChunk_128) (chunkJoin chartChunk_256 chartChunk_384)) (chunkJoin (chunkJoin chartChunk_512 chartChunk_640) (chunkJoin chartChunk_768 chartChunk_896))) (chunkTail (by decide : Soft233.table.n ≤ 1024)))
+
+private theorem chart_nested : chart.nested Soft233.table = true := by decide +kernel
+
+theorem chart_ok : recorded chart Soft233.table Out233.table=true := by
+  rw [recorded, Bool.and_eq_true]
+  exact ⟨chart_each, chart_nested⟩
 
 end ElevenPilot.Clearing.Fifth

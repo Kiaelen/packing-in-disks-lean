@@ -3,6 +3,7 @@ public import ElevenBoard
 public import X1123Tiles
 
 @[expose] public section
+set_option Elab.async false
 
 namespace ElevenPilot.Path.C1123
 set_option maxHeartbeats 80000000

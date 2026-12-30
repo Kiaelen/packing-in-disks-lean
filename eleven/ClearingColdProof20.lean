@@ -5,6 +5,7 @@ public import ClearingColdProof15
 public import ClearingColdProof17
 public import ClearingColdProof19
 @[expose] public section
+set_option Elab.async false
 
 namespace ElevenPilot.Clearing.Cold.Witness
 noncomputable section

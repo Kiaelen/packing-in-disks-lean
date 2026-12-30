@@ -66,7 +66,7 @@ automation:
     - method: "agent"
       models: ["Gemini"]
       framework: "Antigravity"
-      tool_setup: "Gemini agents contributed to exploration, independent review, checks and automated certification of weighted radial measures."
+      tool_setup: "Gemini agents contributed exploration, independent review, build profiling, memory-saving proof decompositions and automated certification of weighted radial measures."
     - method: "other"
       models: []
       framework: "Lean and Mathlib"

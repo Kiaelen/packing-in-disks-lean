@@ -10,6 +10,7 @@ public import ClearingCoolCL7
 public import ClearingCoolCL8
 public import ClearingCoolCL9
 @[expose] public section
+set_option Elab.async false
 
 namespace ElevenPilot.Clearing.ClearingCoolC
 noncomputable section

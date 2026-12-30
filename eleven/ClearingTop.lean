@@ -21,6 +21,7 @@ public import ClearingTopHigh10
 public import ClearingTopHigh11
 public import ClearingTopHigh12
 @[expose] public section
+set_option Elab.async false
 
 /-! Exclusion when the reflected inner ordinate is at least 0.56. -/
 

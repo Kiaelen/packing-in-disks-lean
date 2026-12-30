@@ -2,6 +2,7 @@ module
 public import SparseData
 
 @[expose] public section
+set_option Elab.async false
 namespace LocalEleven.Affine
 open Quadratic Multiplier
 set_option maxRecDepth 8192

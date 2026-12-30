@@ -1,6 +1,7 @@
 module
 public import BadgeFast
 @[expose] public section
+set_option Elab.async false
 namespace ElevenPilot.Badge
 set_option maxHeartbeats 1500000000
 set_option maxRecDepth 16384

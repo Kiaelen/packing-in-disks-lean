@@ -1,6 +1,7 @@
 module
 public import ClearingLower
 @[expose] public section
+set_option Elab.async false
 
 /-! Simultaneous consequences of the same angular tests. -/
 
