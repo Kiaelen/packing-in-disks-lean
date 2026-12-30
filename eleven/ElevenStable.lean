@@ -6,26 +6,6 @@ public import SignedRange
 @[expose] public section
 
 /-! ## Uniform linear control of packings near the threshold -/
-namespace ElevenRoot
-open Real Quadratic SquareGrid
-noncomputable section
-
-/-- Compare the other ten tiles to the model in the frame of tile seven.
-The latter has its own height, which may lie slightly beyond the optimal
-interval. The comparison angles are in radians. -/
-def CloseTo (t : Vec 26) (r : ℝ) (f : Fin 11 → Pose) : Prop :=
-  let D := (r^2-(t 25)^2)/(2*t 25)
-  ∃ B : Fin 11 → Tile, Congruent f (Tile.pose ∘ B) ∧
-    Packing (Tile.pose ∘ B) 1 r ∧ (B 6).u = 1 ∧ (B 6).v = 0 ∧
-    (∀ i, let p := board t (B 6).y i
-          |(B i).x-p.x| ≤ 201*D ∧ |(B i).y-p.y| ≤ 201*D ∧
-          ∃ α : ℝ, |α| ≤ 201*D ∧
-            p.u*(B i).u+p.v*(B i).v = cos α ∧ p.u*(B i).v-p.v*(B i).u = sin α) ∧
-    bottom t - 402*D ≤ (B 6).y ∧ (B 6).y ≤ top t + 402*D
-
-end
-end ElevenRoot
-
 namespace ElevenPilot
 open Real Twelve Quadratic ElevenRoot SquareGrid LocalEleven
 noncomputable section

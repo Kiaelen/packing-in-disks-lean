@@ -12,15 +12,6 @@ open SquareGrid Quadratic
 noncomputable section
 set_option maxHeartbeats 1600000
 
-structure Tile where
-  x : ℝ
-  y : ℝ
-  u : ℝ
-  v : ℝ
-
-def Tile.pose (p : Tile) : Pose :=
-  ⟨p.u,p.v,p.u*p.x+p.v*p.y,p.u*p.y-p.v*p.x⟩
-
 def Tile.Unit (p : Tile) := p.u^2+p.v^2 = 1
 
 def sn (s : Bool) : ℝ := if s then 1 else -1

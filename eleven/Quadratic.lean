@@ -1,4 +1,5 @@
 module
+public import ElevenModel
 public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import DiskTwelveCore
@@ -17,7 +18,6 @@ namespace Quadratic
 open Finset Metric Function
 open scoped NNReal
 set_option maxHeartbeats 1200000
-abbrev Vec (n : ℕ) := Fin n → ℝ
 abbrev Mat (n : ℕ) := Fin n → Fin n → ℤ
 abbrev Term (n : ℕ) := ℤ × Fin n × Fin n
 

@@ -8,26 +8,6 @@ set_option maxHeartbeats 4000000
 
 noncomputable section
 
-def board (t : Vec 26) (h : ℝ) : Fin 11 → Tile :=
-  ![⟨t 0,t 1,1,0⟩,
-    ⟨t 2,t 3,1,0⟩,
-    ⟨t 4,t 5,1,0⟩,
-    ⟨t 6,t 7,t 21,t 22⟩,
-    ⟨t 8,t 9,t 23,t 24⟩,
-    ⟨t 10,t 11,1,0⟩,
-    ⟨t 12,h,1,0⟩,
-    ⟨t 13,t 14,t 23,t 24⟩,
-    ⟨t 15,t 16,1,0⟩,
-    ⟨t 17,t 18,1,0⟩,
-    ⟨t 19,t 20,t 21,t 22⟩]
-
-def bottom (t : Vec 26) : ℝ := t 11+1
-
-def top (t : Vec 26) : ℝ :=
-  t 14 + ((-t 24)*(t 13-t 12) - (1-t 24+t 23)/2) / t 23
-
-def Moving (t : Vec 26) (h : ℝ) : Prop := bottom t ≤ h ∧ h ≤ top t
-
 def box (i : Fin 26) : Box := ⟨seed i - 1,seed i + 1⟩
 def oneBox : Box := ⟨scale,scale⟩
 def zeroBox : Box := ⟨0,0⟩

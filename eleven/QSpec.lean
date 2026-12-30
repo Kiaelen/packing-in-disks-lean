@@ -8,40 +8,7 @@ set_option maxHeartbeats 4000000
 
 noncomputable section
 
-/-! Coordinates 0 to 20 are the eleven center pairs, omitting the height
-of the seventh. The two oriented frames are given by coordinates 21 to 24.
-The radius is coordinate 25. Signs of corner and edge contacts follow
-the order in the eleven-square paper. -/
-structure Contacts (t : Vec 26) : Prop where
-  wall1 : (2*t 25)^2 - (2*(t 0) + 1)^2 - (2*(t 1) - 1)^2 = 0
-  wall2 : (2*t 25)^2 - (2*(t 4) + 1)^2 - (2*(t 5) + 1)^2 = 0
-  wall3 : (2*t 25)^2 - (2*(t 6) + (-(t 21) + (t 22)))^2 - (2*(t 7) + (-(t 22) - (t 21)))^2 = 0
-  wall4 : (2*t 25)^2 - (2*(t 6) + (-(t 21) - (t 22)))^2 - (2*(t 7) + (-(t 22) + (t 21)))^2 = 0
-  wall5 : (2*t 25)^2 - (2*(t 8) + (-(t 23) - (t 24)))^2 - (2*(t 9) + (-(t 24) + (t 23)))^2 = 0
-  wall6 : (2*t 25)^2 - (2*(t 8) + ((t 23) - (t 24)))^2 - (2*(t 9) + ((t 24) + (t 23)))^2 = 0
-  wall7 : (2*t 25)^2 - (2*(t 10) - 1)^2 - (2*(t 11) - 1)^2 = 0
-  wall8 : (2*t 25)^2 - (2*(t 15) + 1)^2 - (2*(t 16) - 1)^2 = 0
-  wall9 : (2*t 25)^2 - (2*(t 17) - 1)^2 - (2*(t 18) - 1)^2 = 0
-  wall10 : (2*t 25)^2 - (2*(t 19) + (-(t 21) - (t 22)))^2 - (2*(t 20) + (-(t 22) + (t 21)))^2 = 0
-  parallel1 : ((t 0) - (t 2)) - 1 = 0
-  parallel2 : -((t 1) - (t 5)) - 1 = 0
-  parallel3 : ((t 2) - (t 12)) - 1 = 0
-  parallel4 : (-(t 24)*((t 8) - (t 13)) + (t 23)*((t 9) - (t 14))) - 1 = 0
-  parallel5 : ((t 3) - (t 16)) - 1 = 0
-  parallel6 : -((t 10) - (t 15)) - 1 = 0
-  parallel7 : -((t 11) - (t 18)) - 1 = 0
-  parallel8 : ((t 12) - (t 17)) - 1 = 0
-  parallel9 : ((t 22)*((t 6) - (t 19)) - (t 21)*((t 7) - (t 20))) - 1 = 0
-  tilted1 : ((t 23)*(2*((t 4) - (t 8)) - 1) + (t 24)*(2*((t 5) - (t 9)) + 1)) - 1 = 0
-  tilted2 : (2*((t 14) - (t 3)) + ((t 24) - (t 23))) - 1 = 0
-  tilted3 : (2*((t 7) - (t 18)) + ((t 22) - (t 21))) - 1 = 0
-  tilted4 : (-(t 23)*(2*((t 19) - (t 8)) + ((t 21) - (t 22))) - (t 24)*(2*((t 20) - (t 9)) + ((t 22) + (t 21)))) - 1 = 0
-  tilted5 : ((t 21)*(2*((t 13) - (t 19)) + (-(t 23) - (t 24))) + (t 22)*(2*((t 14) - (t 20)) + (-(t 24) + (t 23)))) - 1 = 0
-  unitA : (t 21)^2 + (t 22)^2 - 1 = 0
-  unitB : (t 23)^2 + (t 24)^2 - 1 = 0
-
 def position (x : Vec 26) : Vec 26 := fun i => ((seed i:ℝ)+x i)/scale
-def Enclosed (t : Vec 26) : Prop := ∀ i, |scale*t i-seed i| ≤ 1
 
 theorem scale_pos : (0:ℝ) < scale := by norm_num [scale]
 

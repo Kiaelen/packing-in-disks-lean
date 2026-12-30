@@ -16,13 +16,6 @@ open SquareGrid Quadratic
 noncomputable section
 set_option maxHeartbeats 1200000
 
-def Varied (f : Fin 11 → Pose) (d : Fin 11 → ℝ) (r : ℝ) : Prop :=
-  0 ≤ r ∧ (∀ i, 0 < d i) ∧ (∀ i, valid (f i)) ∧
-  (∀ i z, closed (f i) (d i) z → z.1^2 + z.2^2 ≤ r^2) ∧
-  ∀ i j, i ≠ j → ∀ z, inside (f i) (d i) z → ¬inside (f j) (d j) z
-
-def dilate (a : ℝ) (p : Pose) : Pose := ⟨p.u,p.v,a*p.a,a*p.b⟩
-
 variable {a r : ℝ} {f : Fin 11 → Pose} {d : Fin 11 → ℝ}
 
 private theorem scale_coords (ha : 0 < a) (p : Pose) (z : Point) :

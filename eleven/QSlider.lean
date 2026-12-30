@@ -11,8 +11,6 @@ open Quadratic SquareGrid Filter Topology
 noncomputable section
 set_option maxHeartbeats 2400000
 
-def layout (t : Vec 26) (h : ℝ) : Fin 11 → Pose := fun i => (board t h i).pose
-
 private lemma avoids {a b : ℝ} {q : Pose} (H : apart ⟨1,0,a,b⟩ q 1)
     {x y : ℝ} (hx : |x-a| ≤ 1/2) (hy : |y-b| ≤ 1/2) (hc : inside q 1 (x,y)) : False := by
   let z (t : ℝ) := (a+(1-t)*(x-a),b+(1-t)*(y-b))

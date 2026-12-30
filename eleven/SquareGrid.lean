@@ -1,4 +1,5 @@
 module
+public import ElevenModel
 
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Finset.Lattice.Fold
@@ -22,38 +23,6 @@ interiors are part of Packing. Rotations are never discretized.
 namespace SquareGrid
 noncomputable section
 open Real
-
-abbrev Point := ℝ × ℝ
-
-structure Pose where
-  u : ℝ
-  v : ℝ
-  a : ℝ
-  b : ℝ
-
-def valid (p : Pose) : Prop := p.u^2 + p.v^2 = 1
-def X (p : Pose) (z : Point) : ℝ := p.u*z.1+p.v*z.2
-def Y (p : Pose) (z : Point) : ℝ := p.u*z.2-p.v*z.1
-def world (p : Pose) (x y : ℝ) : Point := (p.u*x-p.v*y, p.v*x+p.u*y)
-
-def closed (p : Pose) (s : ℝ) (z : Point) : Prop :=
-  |X p z - p.a| ≤ s/2 ∧ |Y p z - p.b| ≤ s/2
-
-def inside (p : Pose) (s : ℝ) (z : Point) : Prop :=
-  |X p z - p.a| < s/2 ∧ |Y p z - p.b| < s/2
-
-def apart (p q : Pose) (s : ℝ) : Prop :=
-  ∀ z, inside p s z → ¬ inside q s z
-
-def Packing {n : ℕ} (f : Fin n → Pose) (s r : ℝ) : Prop :=
-  0 ≤ r ∧ (∀ i, valid (f i)) ∧
-  (∀ i z, closed (f i) s z → z.1^2 + z.2^2 ≤ r^2) ∧
-  (∀ i j, i ≠ j → apart (f i) (f j) s)
-
-def UnitFeasible (n : ℕ) (r : ℝ) : Prop := ∃ f : Fin n → Pose, Packing f 1 r
-
-/-- The infimum is taken over all poses, without a grid restriction. -/
-def radius (n : ℕ) : ℝ := sInf {r | UnitFeasible n r}
 
 /-- The number of mesh intervals in a unit length. -/
 def denom (m : ℕ) : ℝ := 2 * (m:ℝ)

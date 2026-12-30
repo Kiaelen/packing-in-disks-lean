@@ -1,6 +1,6 @@
 # Eleven freely rotated squares in a disk
 
-[Statement](Challenge.lean) · [Solution](Solution.lean) · [Paper](https://github.com/Kiaelen/packing-in-disks/blob/23125f60cd0a4ad2f343267a744057cc35eccd2d/eleven-squares/papers/eleven/main.pdf) · [Provenance](formalization.yaml)
+[Statement](Challenge.lean) · [Solution](Solution.lean) · [Original paper](https://github.com/Kiaelen/packing-in-disks/blob/23125f60cd0a4ad2f343267a744057cc35eccd2d/eleven-squares/papers/eleven/main.pdf) · [Updated paper and comparison](https://github.com/Kiaelen/packing-in-disks/tree/main/eleven-squares) · [Provenance](formalization.yaml)
 
 Eleven unit squares with disjoint interiors need a disk of radius
 
@@ -65,6 +65,8 @@ The full proof is large. Reduce concurrency on memory-limited machines. The argu
 The earlier [snapshot](https://github.com/Kiaelen/packing-in-disks-lean/tree/50b984db49143ef48a61d706a98c2265a2c8b8fa/eleven) omitted an arc lemma because two development files had the same module name. Cached objects masked that error. A clean checkout needs both [ElevenTipMixed](ElevenTipMixed.lean), for the partial arc estimate, and [ElevenMixed](ElevenMixed.lean), for equality with varying side lengths. The earlier [hosted check](https://github.com/Kiaelen/packing-in-disks-lean/actions/runs/52489113352) separately exhausted memory during the build.
 
 This revision includes both modules. The largest finite checks now use smaller proofs with explicit composition lemmas. Several groups of checks also run sequentially within each module. The statements and the ten names in `comparator.json` are unchanged. Start with a fresh checkout to avoid mixing build artifacts from the two versions.
+
+In [the next snapshot](https://github.com/Kiaelen/packing-in-disks-lean/tree/579a4dd6aa9cbf6ebd65889c6bfc2a606d62e464/eleven), the solution built, but the local Lake export comparison failed at `ElevenRoot.top`. Compiling the definitions in separate files gave different names to auxiliary proofs for numerals and finite indices. The same issue affected `ElevenRoot.CloseTo`. The solution now imports [ElevenModel](ElevenModel.lean), whose contents are exactly the definition section of the independent challenge. It has no theorem statements from the challenge and imports only Mathlib. This keeps the generated names identical without changing the problem, the ten proofs in `Solution.lean` or the comparison settings.
 
 ### Relation to the open-square formulation
 
